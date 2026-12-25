@@ -1,0 +1,69 @@
+{
+  "baby_villager": {
+    "type": "villager",
+    "scale": 0.56,
+    "head_scale": 1.38,
+    "crossed_arms": true,
+    "proportions": {
+      "leg_size": [0.24, 0.24, 0.58],
+      "body_size": [0.50, 0.36, 0.76],
+      "robe_skirt_h": 0.24,
+      "arm_size": [0.22, 0.22, 0.52],
+      "head_size": [0.50, 0.50, 0.62],
+      "nose_size": [0.125, 0.125, 0.24]
+    },
+    "textures": {
+      "head": "bv_skin",
+      "face": "bv_face_neutral",
+      "body": "bv_robe",
+      "arm": "bv_robe",
+      "leg": "bv_trim",
+      "nose": "bv_skin"
+    },
+    "faces": ["neutral", "scared", "surprised", "happy", "soft"]
+  },
+  "iron_golem": {
+    "type": "golem",
+    "scale": 1.0,
+    "head_scale": 1.0,
+    "proportions": {
+      "leg_size": [0.375, 0.3125, 1.00],
+      "waist_size": [0.5625, 0.375, 0.3125],
+      "chest_size": [1.125, 0.6875, 0.75],
+      "arm_size": [0.25, 0.375, 1.875],
+      "head_size": [0.50, 0.50, 0.625],
+      "nose_size": [0.125, 0.125, 0.25]
+    },
+    "textures": {
+      "head": "golem_body",
+      "face": "golem_face_neutral",
+      "body": "golem_moss",
+      "waist": "golem_body",
+      "arm": "golem_moss",
+      "leg": "golem_body",
+      "nose": "golem_body"
+    },
+    "faces": ["neutral", "soft"]
+  },
+  "zombie": {
+    "type": "biped",
+    "scale": 1.0,
+    "head_scale": 1.0,
+    "proportions": {
+      "leg_size": [0.25, 0.25, 0.75],
+      "body_size": [0.50, 0.25, 0.75],
+      "arm_size": [0.25, 0.25, 0.75],
+      "head_size": [0.50, 0.50, 0.50],
+      "nose_size": null
+    },
+    "textures": {
+      "head": "zombie_skin",
+      "face": "zombie_face_angry",
+      "body": "zombie_shirt",
+      "arm": "zombie_skin",
+      "leg": "zombie_pants",
+      "nose": null
+    },
+    "faces": ["angry", "neutral"]
+  }
+}

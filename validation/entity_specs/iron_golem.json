@@ -1,0 +1,49 @@
+{
+  "entity": "iron_golem",
+  "source_model": "net.minecraft.client.model.IronGolemModel (Java vanilla 128x128 box-UV)",
+  "texture_rel": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/iron_golem/iron_golem.png",
+  "atlas_size": [128, 128],
+  "total_height_px": 43,
+  "parts": {
+    "head": {
+      "size_px": [8, 10, 8],
+      "uv": [0, 0],
+      "center_px": [0, -2, 38]
+    },
+    "nose": {
+      "size_px": [2, 4, 2],
+      "uv": [24, 0],
+      "center_px": [0, -7, 35]
+    },
+    "body": {
+      "size_px": [18, 12, 11],
+      "uv": [0, 40],
+      "center_px": [0, 0, 27]
+    },
+    "waist": {
+      "size_px": [9, 5, 6],
+      "uv": [0, 70],
+      "center_px": [0, 0, 18.5]
+    },
+    "right_arm": {
+      "size_px": [4, 30, 6],
+      "uv": [60, 21],
+      "center_px": [-11, 0, 18]
+    },
+    "left_arm": {
+      "size_px": [4, 30, 6],
+      "uv": [60, 58],
+      "center_px": [11, 0, 18]
+    },
+    "right_leg": {
+      "size_px": [6, 16, 5],
+      "uv": [37, 0],
+      "center_px": [-4.5, 0, 8]
+    },
+    "left_leg": {
+      "size_px": [6, 16, 5],
+      "uv": [60, 0],
+      "center_px": [4.5, 0, 8]
+    }
+  }
+}

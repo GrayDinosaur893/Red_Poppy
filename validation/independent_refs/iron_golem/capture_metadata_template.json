@@ -1,0 +1,28 @@
+{
+  "minecraft_version": "26.1.1",
+  "renderer": "vanilla (no shaders, default resource pack)",
+  "time_of_day": "day (6000)",
+  "weather": "clear",
+  "hud_hidden_f1": true,
+  "fov": 70,
+  "resolution": "1920x1080",
+  "golem_entity_nbt": "{NoAI:1b,Rotation:[0f,0f]}",
+  "golem_pos": [0.5, -60.0, 0.5],
+  "shots": {
+    "front.png": {
+      "camera_cmd": "/tp @s 0.5 -58.6 -4.5 0 0",
+      "camera_pos": [0.5, -58.6, -4.5],
+      "yaw_pitch": [0, 0]
+    },
+    "side.png": {
+      "camera_cmd": "/tp @s 5.5 -58.6 0.5 90 0",
+      "camera_pos": [5.5, -58.6, 0.5],
+      "yaw_pitch": [90, 0]
+    },
+    "three_quarter.png": {
+      "camera_cmd": "/tp @s 3.6 -58.6 -3.3 42 4",
+      "camera_pos": [3.6, -58.6, -3.3],
+      "yaw_pitch": [42, 4]
+    }
+  }
+}

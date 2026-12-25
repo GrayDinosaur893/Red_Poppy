@@ -1,0 +1,559 @@
+# Vanilla Minecraft Asset Inventory — `red-poppy` Reference Library
+
+> **Local Reference Only:** Extracted read-only from the user's local Minecraft installation as visual ground truth. Original game files were left untouched. Do NOT redistribute extracted Mojang assets publicly.
+
+- **Source JAR:** `C:\Users\DIVYANSH\AppData\Roaming\.minecraft\versions\26.1.1\26.1.1.jar`
+- **Version:** `Minecraft Java 26.1.1` (pack format: `{'resource_major': 84, 'resource_minor': 0, 'data_major': 101, 'data_minor': 1}`)
+- **Extracted Location:** `E:\story-engine-workspace\red-poppy\reference\vanilla_26.1.1`
+- **Reference Sheet:** `reference_sheet.png` (30 preview tiles)
+
+## Summary Counts
+
+| Category | Files Extracted |
+|---|---|
+| `block_models` | 166 |
+| `block_textures` | 89 |
+| `blockstates` | 77 |
+| `colormaps` | 3 |
+| `entity_textures` | 128 |
+| `environment` | 5 |
+| `particles` | 35 |
+| **TOTAL** | **503** |
+
+## `block_models` (166 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/models/block/anvil.json` | - | 108 |
+| `assets/minecraft/models/block/birch_leaves.json` | - | 103 |
+| `assets/minecraft/models/block/birch_log.json` | - | 150 |
+| `assets/minecraft/models/block/birch_log_horizontal.json` | - | 161 |
+| `assets/minecraft/models/block/birch_planks.json` | - | 105 |
+| `assets/minecraft/models/block/blast_furnace_on.json` | - | 217 |
+| `assets/minecraft/models/block/bookshelf.json` | - | 147 |
+| `assets/minecraft/models/block/brewing_stand.json` | - | 2450 |
+| `assets/minecraft/models/block/brewing_stand_bottle0.json` | - | 393 |
+| `assets/minecraft/models/block/brewing_stand_bottle1.json` | - | 537 |
+| `assets/minecraft/models/block/brewing_stand_bottle2.json` | - | 536 |
+| `assets/minecraft/models/block/brewing_stand_empty0.json` | - | 397 |
+| `assets/minecraft/models/block/brewing_stand_empty1.json` | - | 541 |
+| `assets/minecraft/models/block/brewing_stand_empty2.json` | - | 540 |
+| `assets/minecraft/models/block/brown_mushroom.json` | - | 106 |
+| `assets/minecraft/models/block/brown_mushroom_block.json` | - | 129 |
+| `assets/minecraft/models/block/brown_mushroom_block_inventory.json` | - | 113 |
+| `assets/minecraft/models/block/campfire_off.json` | - | 3354 |
+| `assets/minecraft/models/block/coarse_dirt.json` | - | 104 |
+| `assets/minecraft/models/block/cobblestone.json` | - | 104 |
+| `assets/minecraft/models/block/cobblestone_slab.json` | - | 188 |
+| `assets/minecraft/models/block/cobblestone_slab_top.json` | - | 192 |
+| `assets/minecraft/models/block/cobblestone_stairs.json` | - | 190 |
+| `assets/minecraft/models/block/cobblestone_stairs_inner.json` | - | 196 |
+| `assets/minecraft/models/block/cobblestone_stairs_outer.json` | - | 196 |
+| `assets/minecraft/models/block/cobblestone_wall_inventory.json` | - | 111 |
+| `assets/minecraft/models/block/cobblestone_wall_post.json` | - | 115 |
+| `assets/minecraft/models/block/cobblestone_wall_side.json` | - | 115 |
+| `assets/minecraft/models/block/cobblestone_wall_side_tall.json` | - | 120 |
+| `assets/minecraft/models/block/cornflower.json` | - | 102 |
+| `assets/minecraft/models/block/dandelion.json` | - | 101 |
+| `assets/minecraft/models/block/deepslate.json` | - | 150 |
+| `assets/minecraft/models/block/deepslate_brick_slab.json` | - | 203 |
+| `assets/minecraft/models/block/deepslate_brick_slab_top.json` | - | 207 |
+| `assets/minecraft/models/block/deepslate_brick_stairs.json` | - | 205 |
+| `assets/minecraft/models/block/deepslate_brick_stairs_inner.json` | - | 211 |
+| `assets/minecraft/models/block/deepslate_brick_stairs_outer.json` | - | 211 |
+| `assets/minecraft/models/block/deepslate_brick_wall_inventory.json` | - | 116 |
+| `assets/minecraft/models/block/deepslate_brick_wall_post.json` | - | 120 |
+| `assets/minecraft/models/block/deepslate_brick_wall_side.json` | - | 120 |
+| `assets/minecraft/models/block/deepslate_brick_wall_side_tall.json` | - | 125 |
+| `assets/minecraft/models/block/deepslate_bricks.json` | - | 109 |
+| `assets/minecraft/models/block/deepslate_coal_ore.json` | - | 111 |
+| `assets/minecraft/models/block/deepslate_copper_ore.json` | - | 113 |
+| `assets/minecraft/models/block/deepslate_diamond_ore.json` | - | 114 |
+| `assets/minecraft/models/block/deepslate_emerald_ore.json` | - | 114 |
+| `assets/minecraft/models/block/deepslate_gold_ore.json` | - | 111 |
+| `assets/minecraft/models/block/deepslate_iron_ore.json` | - | 111 |
+| `assets/minecraft/models/block/deepslate_lapis_ore.json` | - | 112 |
+| `assets/minecraft/models/block/deepslate_mirrored.json` | - | 159 |
+| `assets/minecraft/models/block/deepslate_redstone_ore.json` | - | 115 |
+| `assets/minecraft/models/block/deepslate_tile_slab.json` | - | 200 |
+| `assets/minecraft/models/block/deepslate_tile_slab_top.json` | - | 204 |
+| `assets/minecraft/models/block/deepslate_tile_stairs.json` | - | 202 |
+| `assets/minecraft/models/block/deepslate_tile_stairs_inner.json` | - | 208 |
+| `assets/minecraft/models/block/deepslate_tile_stairs_outer.json` | - | 208 |
+| `assets/minecraft/models/block/deepslate_tile_wall_inventory.json` | - | 115 |
+| `assets/minecraft/models/block/deepslate_tile_wall_post.json` | - | 119 |
+| `assets/minecraft/models/block/deepslate_tile_wall_side.json` | - | 119 |
+| `assets/minecraft/models/block/deepslate_tile_wall_side_tall.json` | - | 124 |
+| `assets/minecraft/models/block/deepslate_tiles.json` | - | 108 |
+| `assets/minecraft/models/block/dirt.json` | - | 97 |
+| `assets/minecraft/models/block/dirt_path.json` | - | 877 |
+| `assets/minecraft/models/block/farmland.json` | - | 146 |
+| `assets/minecraft/models/block/farmland_moist.json` | - | 152 |
+| `assets/minecraft/models/block/fern.json` | - | 103 |
+| `assets/minecraft/models/block/furnace_on.json` | - | 199 |
+| `assets/minecraft/models/block/glass.json` | - | 155 |
+| `assets/minecraft/models/block/glass_pane_noside.json` | - | 174 |
+| `assets/minecraft/models/block/glass_pane_noside_alt.json` | - | 178 |
+| `assets/minecraft/models/block/glass_pane_post.json` | - | 275 |
+| `assets/minecraft/models/block/glass_pane_side.json` | - | 275 |
+| `assets/minecraft/models/block/glass_pane_side_alt.json` | - | 279 |
+| `assets/minecraft/models/block/grass_block_snow.json` | - | 241 |
+| `assets/minecraft/models/block/gravel.json` | - | 99 |
+| `assets/minecraft/models/block/hay_block_horizontal.json` | - | 166 |
+| `assets/minecraft/models/block/ice.json` | - | 96 |
+| `assets/minecraft/models/block/lantern.json` | - | 112 |
+| `assets/minecraft/models/block/lantern_hanging.json` | - | 120 |
+| `assets/minecraft/models/block/mossy_cobblestone.json` | - | 110 |
+| `assets/minecraft/models/block/mossy_cobblestone_slab.json` | - | 206 |
+| `assets/minecraft/models/block/mossy_cobblestone_slab_top.json` | - | 210 |
+| `assets/minecraft/models/block/mossy_cobblestone_stairs.json` | - | 208 |
+| `assets/minecraft/models/block/mossy_cobblestone_stairs_inner.json` | - | 214 |
+| `assets/minecraft/models/block/mossy_cobblestone_stairs_outer.json` | - | 214 |
+| `assets/minecraft/models/block/mossy_cobblestone_wall_inventory.json` | - | 117 |
+| `assets/minecraft/models/block/mossy_cobblestone_wall_post.json` | - | 121 |
+| `assets/minecraft/models/block/mossy_cobblestone_wall_side.json` | - | 121 |
+| `assets/minecraft/models/block/mossy_cobblestone_wall_side_tall.json` | - | 126 |
+| `assets/minecraft/models/block/mushroom_stem.json` | - | 122 |
+| `assets/minecraft/models/block/mushroom_stem_inventory.json` | - | 106 |
+| `assets/minecraft/models/block/oak_door_bottom_left.json` | - | 162 |
+| `assets/minecraft/models/block/oak_door_bottom_left_open.json` | - | 167 |
+| `assets/minecraft/models/block/oak_door_bottom_right.json` | - | 163 |
+| `assets/minecraft/models/block/oak_door_bottom_right_open.json` | - | 168 |
+| `assets/minecraft/models/block/oak_door_top_left.json` | - | 159 |
+| `assets/minecraft/models/block/oak_door_top_left_open.json` | - | 164 |
+| `assets/minecraft/models/block/oak_door_top_right.json` | - | 160 |
+| `assets/minecraft/models/block/oak_door_top_right_open.json` | - | 165 |
+| `assets/minecraft/models/block/oak_fence_gate.json` | - | 118 |
+| `assets/minecraft/models/block/oak_fence_gate_open.json` | - | 123 |
+| `assets/minecraft/models/block/oak_fence_gate_wall.json` | - | 123 |
+| `assets/minecraft/models/block/oak_fence_gate_wall_open.json` | - | 128 |
+| `assets/minecraft/models/block/oak_fence_inventory.json` | - | 114 |
+| `assets/minecraft/models/block/oak_fence_post.json` | - | 109 |
+| `assets/minecraft/models/block/oak_fence_side.json` | - | 109 |
+| `assets/minecraft/models/block/oak_leaves.json` | - | 101 |
+| `assets/minecraft/models/block/oak_log.json` | - | 146 |
+| `assets/minecraft/models/block/oak_log_horizontal.json` | - | 157 |
+| `assets/minecraft/models/block/oak_planks.json` | - | 103 |
+| `assets/minecraft/models/block/oak_sapling.json` | - | 103 |
+| `assets/minecraft/models/block/oxeye_daisy.json` | - | 103 |
+| `assets/minecraft/models/block/packed_ice.json` | - | 103 |
+| `assets/minecraft/models/block/poppy.json` | - | 97 |
+| `assets/minecraft/models/block/powder_snow.json` | - | 2008 |
+| `assets/minecraft/models/block/powder_snow_cauldron_full.json` | - | 356 |
+| `assets/minecraft/models/block/powder_snow_cauldron_level1.json` | - | 358 |
+| `assets/minecraft/models/block/powder_snow_cauldron_level2.json` | - | 358 |
+| `assets/minecraft/models/block/red_mushroom.json` | - | 104 |
+| `assets/minecraft/models/block/red_mushroom_block.json` | - | 127 |
+| `assets/minecraft/models/block/red_mushroom_block_inventory.json` | - | 111 |
+| `assets/minecraft/models/block/short_grass.json` | - | 110 |
+| `assets/minecraft/models/block/snow_block.json` | - | 97 |
+| `assets/minecraft/models/block/snow_height10.json` | - | 790 |
+| `assets/minecraft/models/block/snow_height12.json` | - | 790 |
+| `assets/minecraft/models/block/snow_height14.json` | - | 790 |
+| `assets/minecraft/models/block/snow_height2.json` | - | 825 |
+| `assets/minecraft/models/block/snow_height4.json` | - | 793 |
+| `assets/minecraft/models/block/snow_height6.json` | - | 793 |
+| `assets/minecraft/models/block/snow_height8.json` | - | 789 |
+| `assets/minecraft/models/block/spruce_door_bottom_left.json` | - | 168 |
+| `assets/minecraft/models/block/spruce_door_bottom_left_open.json` | - | 173 |
+| `assets/minecraft/models/block/spruce_door_bottom_right.json` | - | 169 |
+| `assets/minecraft/models/block/spruce_door_bottom_right_open.json` | - | 174 |
+| `assets/minecraft/models/block/spruce_door_top_left.json` | - | 165 |
+| `assets/minecraft/models/block/spruce_door_top_left_open.json` | - | 170 |
+| `assets/minecraft/models/block/spruce_door_top_right.json` | - | 166 |
+| `assets/minecraft/models/block/spruce_door_top_right_open.json` | - | 171 |
+| `assets/minecraft/models/block/spruce_leaves.json` | - | 104 |
+| `assets/minecraft/models/block/spruce_log.json` | - | 152 |
+| `assets/minecraft/models/block/spruce_log_horizontal.json` | - | 163 |
+| `assets/minecraft/models/block/spruce_planks.json` | - | 106 |
+| `assets/minecraft/models/block/stone.json` | - | 98 |
+| `assets/minecraft/models/block/stone_brick_slab.json` | - | 191 |
+| `assets/minecraft/models/block/stone_brick_slab_top.json` | - | 195 |
+| `assets/minecraft/models/block/stone_brick_stairs.json` | - | 193 |
+| `assets/minecraft/models/block/stone_brick_stairs_inner.json` | - | 199 |
+| `assets/minecraft/models/block/stone_brick_stairs_outer.json` | - | 199 |
+| `assets/minecraft/models/block/stone_brick_wall_inventory.json` | - | 112 |
+| `assets/minecraft/models/block/stone_brick_wall_post.json` | - | 116 |
+| `assets/minecraft/models/block/stone_brick_wall_side.json` | - | 116 |
+| `assets/minecraft/models/block/stone_brick_wall_side_tall.json` | - | 121 |
+| `assets/minecraft/models/block/stone_bricks.json` | - | 105 |
+| `assets/minecraft/models/block/stone_button.json` | - | 100 |
+| `assets/minecraft/models/block/stone_button_inventory.json` | - | 110 |
+| `assets/minecraft/models/block/stone_button_pressed.json` | - | 108 |
+| `assets/minecraft/models/block/stone_mirrored.json` | - | 107 |
+| `assets/minecraft/models/block/stone_pressure_plate.json` | - | 111 |
+| `assets/minecraft/models/block/stone_pressure_plate_down.json` | - | 113 |
+| `assets/minecraft/models/block/stone_slab.json` | - | 170 |
+| `assets/minecraft/models/block/stone_slab_top.json` | - | 174 |
+| `assets/minecraft/models/block/stone_stairs.json` | - | 172 |
+| `assets/minecraft/models/block/stone_stairs_inner.json` | - | 178 |
+| `assets/minecraft/models/block/stone_stairs_outer.json` | - | 178 |
+| `assets/minecraft/models/block/torch.json` | - | 106 |
+| `assets/minecraft/models/block/white_wool.json` | - | 103 |
+
+## `block_textures` (89 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/textures/block/anvil.png` | 16x16 | 170 |
+| `assets/minecraft/textures/block/anvil_top.png` | 16x16 | 165 |
+| `assets/minecraft/textures/block/birch_leaves.png` | 16x16 | 197 |
+| `assets/minecraft/textures/block/birch_log.png` | 16x16 | 206 |
+| `assets/minecraft/textures/block/birch_log_top.png` | 16x16 | 218 |
+| `assets/minecraft/textures/block/birch_planks.png` | 16x16 | 195 |
+| `assets/minecraft/textures/block/blast_furnace_front.png` | 16x16 | 248 |
+| `assets/minecraft/textures/block/blast_furnace_front_on.png` | 16x32 | 283 |
+| `assets/minecraft/textures/block/blast_furnace_side.png` | 16x16 | 238 |
+| `assets/minecraft/textures/block/blast_furnace_top.png` | 16x16 | 187 |
+| `assets/minecraft/textures/block/bookshelf.png` | 16x16 | 304 |
+| `assets/minecraft/textures/block/brewing_stand.png` | 16x16 | 279 |
+| `assets/minecraft/textures/block/brewing_stand_base.png` | 16x16 | 187 |
+| `assets/minecraft/textures/block/brown_mushroom.png` | 16x16 | 138 |
+| `assets/minecraft/textures/block/brown_mushroom_block.png` | 16x16 | 170 |
+| `assets/minecraft/textures/block/campfire_fire.png` | 16x128 | 611 |
+| `assets/minecraft/textures/block/campfire_log.png` | 16x16 | 244 |
+| `assets/minecraft/textures/block/campfire_log_lit.png` | 16x64 | 518 |
+| `assets/minecraft/textures/block/coarse_dirt.png` | 16x16 | 495 |
+| `assets/minecraft/textures/block/cobblestone.png` | 16x16 | 200 |
+| `assets/minecraft/textures/block/cornflower.png` | 16x16 | 173 |
+| `assets/minecraft/textures/block/crafting_table_front.png` | 16x16 | 265 |
+| `assets/minecraft/textures/block/crafting_table_side.png` | 16x16 | 260 |
+| `assets/minecraft/textures/block/crafting_table_top.png` | 16x16 | 203 |
+| `assets/minecraft/textures/block/dandelion.png` | 16x16 | 138 |
+| `assets/minecraft/textures/block/deepslate.png` | 16x16 | 181 |
+| `assets/minecraft/textures/block/deepslate_bricks.png` | 16x16 | 177 |
+| `assets/minecraft/textures/block/deepslate_coal_ore.png` | 16x16 | 217 |
+| `assets/minecraft/textures/block/deepslate_copper_ore.png` | 16x16 | 238 |
+| `assets/minecraft/textures/block/deepslate_diamond_ore.png` | 16x16 | 239 |
+| `assets/minecraft/textures/block/deepslate_emerald_ore.png` | 16x16 | 230 |
+| `assets/minecraft/textures/block/deepslate_gold_ore.png` | 16x16 | 219 |
+| `assets/minecraft/textures/block/deepslate_iron_ore.png` | 16x16 | 225 |
+| `assets/minecraft/textures/block/deepslate_lapis_ore.png` | 16x16 | 238 |
+| `assets/minecraft/textures/block/deepslate_redstone_ore.png` | 16x16 | 255 |
+| `assets/minecraft/textures/block/deepslate_tiles.png` | 16x16 | 183 |
+| `assets/minecraft/textures/block/deepslate_top.png` | 16x16 | 189 |
+| `assets/minecraft/textures/block/dirt.png` | 16x16 | 197 |
+| `assets/minecraft/textures/block/dirt_path_side.png` | 16x16 | 241 |
+| `assets/minecraft/textures/block/dirt_path_top.png` | 16x16 | 170 |
+| `assets/minecraft/textures/block/farmland.png` | 16x16 | 185 |
+| `assets/minecraft/textures/block/farmland_moist.png` | 16x16 | 185 |
+| `assets/minecraft/textures/block/fern.png` | 16x16 | 188 |
+| `assets/minecraft/textures/block/furnace_front.png` | 16x16 | 224 |
+| `assets/minecraft/textures/block/furnace_front_on.png` | 16x16 | 269 |
+| `assets/minecraft/textures/block/furnace_side.png` | 16x16 | 228 |
+| `assets/minecraft/textures/block/furnace_top.png` | 16x16 | 208 |
+| `assets/minecraft/textures/block/glass.png` | 16x16 | 147 |
+| `assets/minecraft/textures/block/glass_pane_top.png` | 16x16 | 114 |
+| `assets/minecraft/textures/block/grass_block_side.png` | 16x16 | 329 |
+| `assets/minecraft/textures/block/grass_block_side_overlay.png` | 16x16 | 135 |
+| `assets/minecraft/textures/block/grass_block_snow.png` | 16x16 | 247 |
+| `assets/minecraft/textures/block/grass_block_top.png` | 16x16 | 298 |
+| `assets/minecraft/textures/block/gravel.png` | 16x16 | 199 |
+| `assets/minecraft/textures/block/hay_block_side.png` | 16x16 | 196 |
+| `assets/minecraft/textures/block/hay_block_top.png` | 16x16 | 189 |
+| `assets/minecraft/textures/block/ice.png` | 16x16 | 196 |
+| `assets/minecraft/textures/block/lantern.png` | 16x48 | 286 |
+| `assets/minecraft/textures/block/mossy_cobblestone.png` | 16x16 | 231 |
+| `assets/minecraft/textures/block/mushroom_stem.png` | 16x16 | 170 |
+| `assets/minecraft/textures/block/oak_door_bottom.png` | 16x16 | 191 |
+| `assets/minecraft/textures/block/oak_door_top.png` | 16x16 | 209 |
+| `assets/minecraft/textures/block/oak_leaves.png` | 16x16 | 202 |
+| `assets/minecraft/textures/block/oak_log.png` | 16x16 | 191 |
+| `assets/minecraft/textures/block/oak_log_top.png` | 16x16 | 206 |
+| `assets/minecraft/textures/block/oak_planks.png` | 16x16 | 195 |
+| `assets/minecraft/textures/block/oak_sapling.png` | 16x16 | 205 |
+| `assets/minecraft/textures/block/oxeye_daisy.png` | 16x16 | 179 |
+| `assets/minecraft/textures/block/packed_ice.png` | 16x16 | 182 |
+| `assets/minecraft/textures/block/podzol_side.png` | 16x16 | 395 |
+| `assets/minecraft/textures/block/podzol_top.png` | 16x16 | 196 |
+| `assets/minecraft/textures/block/poppy.png` | 16x16 | 143 |
+| `assets/minecraft/textures/block/powder_snow.png` | 16x16 | 165 |
+| `assets/minecraft/textures/block/red_mushroom.png` | 16x16 | 147 |
+| `assets/minecraft/textures/block/red_mushroom_block.png` | 16x16 | 179 |
+| `assets/minecraft/textures/block/short_grass.png` | 16x16 | 201 |
+| `assets/minecraft/textures/block/snow.png` | 16x16 | 165 |
+| `assets/minecraft/textures/block/spruce_door_bottom.png` | 16x16 | 247 |
+| `assets/minecraft/textures/block/spruce_door_top.png` | 16x16 | 221 |
+| `assets/minecraft/textures/block/spruce_leaves.png` | 16x16 | 175 |
+| `assets/minecraft/textures/block/spruce_log.png` | 16x16 | 191 |
+| `assets/minecraft/textures/block/spruce_log_top.png` | 16x16 | 202 |
+| `assets/minecraft/textures/block/spruce_planks.png` | 16x16 | 195 |
+| `assets/minecraft/textures/block/stone.png` | 16x16 | 151 |
+| `assets/minecraft/textures/block/stone_bricks.png` | 16x16 | 188 |
+| `assets/minecraft/textures/block/torch.png` | 16x16 | 137 |
+| `assets/minecraft/textures/block/water_flow.png` | 32x1024 | 3162 |
+| `assets/minecraft/textures/block/water_still.png` | 16x512 | 1481 |
+| `assets/minecraft/textures/block/white_wool.png` | 16x16 | 390 |
+
+## `blockstates` (77 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/blockstates/anvil.json` | - | 339 |
+| `assets/minecraft/blockstates/birch_leaves.json` | - | 85 |
+| `assets/minecraft/blockstates/birch_log.json` | - | 287 |
+| `assets/minecraft/blockstates/birch_planks.json` | - | 85 |
+| `assets/minecraft/blockstates/bookshelf.json` | - | 82 |
+| `assets/minecraft/blockstates/brewing_stand.json` | - | 1016 |
+| `assets/minecraft/blockstates/brown_mushroom.json` | - | 87 |
+| `assets/minecraft/blockstates/brown_mushroom_block.json` | - | 2035 |
+| `assets/minecraft/blockstates/coarse_dirt.json` | - | 84 |
+| `assets/minecraft/blockstates/cobblestone.json` | - | 84 |
+| `assets/minecraft/blockstates/cobblestone_slab.json` | - | 252 |
+| `assets/minecraft/blockstates/cobblestone_stairs.json` | - | 6094 |
+| `assets/minecraft/blockstates/cobblestone_wall.json` | - | 1626 |
+| `assets/minecraft/blockstates/cornflower.json` | - | 83 |
+| `assets/minecraft/blockstates/dandelion.json` | - | 82 |
+| `assets/minecraft/blockstates/deepslate.json` | - | 1162 |
+| `assets/minecraft/blockstates/deepslate_brick_slab.json` | - | 265 |
+| `assets/minecraft/blockstates/deepslate_brick_stairs.json` | - | 6254 |
+| `assets/minecraft/blockstates/deepslate_brick_wall.json` | - | 1662 |
+| `assets/minecraft/blockstates/deepslate_bricks.json` | - | 89 |
+| `assets/minecraft/blockstates/deepslate_coal_ore.json` | - | 91 |
+| `assets/minecraft/blockstates/deepslate_copper_ore.json` | - | 93 |
+| `assets/minecraft/blockstates/deepslate_diamond_ore.json` | - | 94 |
+| `assets/minecraft/blockstates/deepslate_emerald_ore.json` | - | 94 |
+| `assets/minecraft/blockstates/deepslate_gold_ore.json` | - | 91 |
+| `assets/minecraft/blockstates/deepslate_iron_ore.json` | - | 91 |
+| `assets/minecraft/blockstates/deepslate_lapis_ore.json` | - | 92 |
+| `assets/minecraft/blockstates/deepslate_redstone_ore.json` | - | 95 |
+| `assets/minecraft/blockstates/deepslate_tile_slab.json` | - | 262 |
+| `assets/minecraft/blockstates/deepslate_tile_stairs.json` | - | 6214 |
+| `assets/minecraft/blockstates/deepslate_tile_wall.json` | - | 1653 |
+| `assets/minecraft/blockstates/deepslate_tiles.json` | - | 88 |
+| `assets/minecraft/blockstates/dirt.json` | - | 319 |
+| `assets/minecraft/blockstates/dirt_path.json` | - | 339 |
+| `assets/minecraft/blockstates/farmland.json` | - | 580 |
+| `assets/minecraft/blockstates/fern.json` | - | 77 |
+| `assets/minecraft/blockstates/glass.json` | - | 78 |
+| `assets/minecraft/blockstates/glass_pane.json` | - | 1309 |
+| `assets/minecraft/blockstates/gravel.json` | - | 79 |
+| `assets/minecraft/blockstates/ice.json` | - | 76 |
+| `assets/minecraft/blockstates/lantern.json` | - | 171 |
+| `assets/minecraft/blockstates/mossy_cobblestone.json` | - | 90 |
+| `assets/minecraft/blockstates/mossy_cobblestone_slab.json` | - | 270 |
+| `assets/minecraft/blockstates/mossy_cobblestone_stairs.json` | - | 6334 |
+| `assets/minecraft/blockstates/mossy_cobblestone_wall.json` | - | 1680 |
+| `assets/minecraft/blockstates/mushroom_stem.json` | - | 1993 |
+| `assets/minecraft/blockstates/oak_fence.json` | - | 806 |
+| `assets/minecraft/blockstates/oak_fence_gate.json` | - | 2250 |
+| `assets/minecraft/blockstates/oak_leaves.json` | - | 83 |
+| `assets/minecraft/blockstates/oak_log.json` | - | 281 |
+| `assets/minecraft/blockstates/oak_planks.json` | - | 83 |
+| `assets/minecraft/blockstates/oak_sapling.json` | - | 84 |
+| `assets/minecraft/blockstates/oxeye_daisy.json` | - | 84 |
+| `assets/minecraft/blockstates/packed_ice.json` | - | 83 |
+| `assets/minecraft/blockstates/poppy.json` | - | 78 |
+| `assets/minecraft/blockstates/powder_snow.json` | - | 84 |
+| `assets/minecraft/blockstates/powder_snow_cauldron.json` | - | 275 |
+| `assets/minecraft/blockstates/red_bed.json` | - | 76 |
+| `assets/minecraft/blockstates/red_mushroom.json` | - | 85 |
+| `assets/minecraft/blockstates/red_mushroom_block.json` | - | 2023 |
+| `assets/minecraft/blockstates/short_grass.json` | - | 84 |
+| `assets/minecraft/blockstates/snow.json` | - | 591 |
+| `assets/minecraft/blockstates/snow_block.json` | - | 83 |
+| `assets/minecraft/blockstates/spruce_leaves.json` | - | 86 |
+| `assets/minecraft/blockstates/spruce_log.json` | - | 290 |
+| `assets/minecraft/blockstates/spruce_planks.json` | - | 86 |
+| `assets/minecraft/blockstates/stone.json` | - | 324 |
+| `assets/minecraft/blockstates/stone_brick_slab.json` | - | 253 |
+| `assets/minecraft/blockstates/stone_brick_stairs.json` | - | 6094 |
+| `assets/minecraft/blockstates/stone_brick_wall.json` | - | 1626 |
+| `assets/minecraft/blockstates/stone_bricks.json` | - | 85 |
+| `assets/minecraft/blockstates/stone_button.json` | - | 3208 |
+| `assets/minecraft/blockstates/stone_pressure_plate.json` | - | 194 |
+| `assets/minecraft/blockstates/stone_slab.json` | - | 234 |
+| `assets/minecraft/blockstates/stone_stairs.json` | - | 5854 |
+| `assets/minecraft/blockstates/torch.json` | - | 78 |
+| `assets/minecraft/blockstates/white_wool.json` | - | 83 |
+
+## `colormaps` (3 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/textures/colormap/dry_foliage.png` | 256x256 | 8979 |
+| `assets/minecraft/textures/colormap/foliage.png` | 256x256 | 14154 |
+| `assets/minecraft/textures/colormap/grass.png` | 256x256 | 5930 |
+
+## `entity_textures` (128 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/textures/entity/fox/fox.png` | 48x32 | 453 |
+| `assets/minecraft/textures/entity/fox/fox_baby.png` | 32x32 | 357 |
+| `assets/minecraft/textures/entity/fox/fox_sleep.png` | 48x32 | 454 |
+| `assets/minecraft/textures/entity/fox/fox_sleep_baby.png` | 32x32 | 358 |
+| `assets/minecraft/textures/entity/fox/fox_snow.png` | 48x32 | 484 |
+| `assets/minecraft/textures/entity/fox/fox_snow_baby.png` | 32x32 | 337 |
+| `assets/minecraft/textures/entity/fox/fox_snow_sleep.png` | 48x32 | 485 |
+| `assets/minecraft/textures/entity/fox/fox_snow_sleep_baby.png` | 32x32 | 339 |
+| `assets/minecraft/textures/entity/iron_golem/iron_golem.png` | 128x128 | 1923 |
+| `assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_high.png` | 128x128 | 940 |
+| `assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_low.png` | 128x128 | 987 |
+| `assets/minecraft/textures/entity/iron_golem/iron_golem_crackiness_medium.png` | 128x128 | 1145 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_black.png` | 64x64 | 400 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_black_baby.png` | 32x32 | 295 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_brown.png` | 64x64 | 454 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_brown_baby.png` | 32x32 | 302 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_caerbannog.png` | 64x64 | 417 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_caerbannog_baby.png` | 32x32 | 306 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_gold.png` | 64x64 | 394 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_gold_baby.png` | 32x32 | 280 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_salt.png` | 64x64 | 475 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_salt_baby.png` | 32x32 | 315 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_toast.png` | 64x64 | 503 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_toast_baby.png` | 32x32 | 343 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_white.png` | 64x64 | 402 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_white_baby.png` | 32x32 | 297 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_white_splotched.png` | 64x64 | 511 |
+| `assets/minecraft/textures/entity/rabbit/rabbit_white_splotched_baby.png` | 32x32 | 344 |
+| `assets/minecraft/textures/entity/sheep/sheep.png` | 64x32 | 603 |
+| `assets/minecraft/textures/entity/sheep/sheep_baby.png` | 64x32 | 385 |
+| `assets/minecraft/textures/entity/sheep/sheep_wool.png` | 64x32 | 414 |
+| `assets/minecraft/textures/entity/sheep/sheep_wool_baby.png` | 64x32 | 324 |
+| `assets/minecraft/textures/entity/sheep/sheep_wool_undercoat.png` | 64x32 | 403 |
+| `assets/minecraft/textures/entity/villager/baby/desert.png` | 64x64 | 405 |
+| `assets/minecraft/textures/entity/villager/baby/jungle.png` | 64x64 | 438 |
+| `assets/minecraft/textures/entity/villager/baby/plains.png` | 64x64 | 298 |
+| `assets/minecraft/textures/entity/villager/baby/savanna.png` | 64x64 | 386 |
+| `assets/minecraft/textures/entity/villager/baby/snow.png` | 64x64 | 479 |
+| `assets/minecraft/textures/entity/villager/baby/swamp.png` | 64x64 | 447 |
+| `assets/minecraft/textures/entity/villager/baby/taiga.png` | 64x64 | 491 |
+| `assets/minecraft/textures/entity/villager/profession/armorer.png` | 64x64 | 757 |
+| `assets/minecraft/textures/entity/villager/profession/butcher.png` | 64x64 | 434 |
+| `assets/minecraft/textures/entity/villager/profession/cartographer.png` | 64x64 | 313 |
+| `assets/minecraft/textures/entity/villager/profession/cleric.png` | 64x64 | 391 |
+| `assets/minecraft/textures/entity/villager/profession/farmer.png` | 64x64 | 497 |
+| `assets/minecraft/textures/entity/villager/profession/fisherman.png` | 64x64 | 606 |
+| `assets/minecraft/textures/entity/villager/profession/fletcher.png` | 64x64 | 417 |
+| `assets/minecraft/textures/entity/villager/profession/leatherworker.png` | 64x64 | 350 |
+| `assets/minecraft/textures/entity/villager/profession/librarian.png` | 64x64 | 412 |
+| `assets/minecraft/textures/entity/villager/profession/mason.png` | 64x64 | 398 |
+| `assets/minecraft/textures/entity/villager/profession/nitwit.png` | 64x64 | 384 |
+| `assets/minecraft/textures/entity/villager/profession/shepherd.png` | 64x64 | 492 |
+| `assets/minecraft/textures/entity/villager/profession/toolsmith.png` | 64x64 | 539 |
+| `assets/minecraft/textures/entity/villager/profession/weaponsmith.png` | 64x64 | 668 |
+| `assets/minecraft/textures/entity/villager/profession_level/diamond.png` | 64x64 | 130 |
+| `assets/minecraft/textures/entity/villager/profession_level/emerald.png` | 64x64 | 133 |
+| `assets/minecraft/textures/entity/villager/profession_level/gold.png` | 64x64 | 127 |
+| `assets/minecraft/textures/entity/villager/profession_level/iron.png` | 64x64 | 130 |
+| `assets/minecraft/textures/entity/villager/profession_level/stone.png` | 64x64 | 134 |
+| `assets/minecraft/textures/entity/villager/type/desert.png` | 64x64 | 676 |
+| `assets/minecraft/textures/entity/villager/type/jungle.png` | 64x64 | 759 |
+| `assets/minecraft/textures/entity/villager/type/plains.png` | 64x64 | 686 |
+| `assets/minecraft/textures/entity/villager/type/savanna.png` | 64x64 | 817 |
+| `assets/minecraft/textures/entity/villager/type/snow.png` | 64x64 | 899 |
+| `assets/minecraft/textures/entity/villager/type/swamp.png` | 64x64 | 907 |
+| `assets/minecraft/textures/entity/villager/type/taiga.png` | 64x64 | 789 |
+| `assets/minecraft/textures/entity/villager/villager.png` | 64x64 | 700 |
+| `assets/minecraft/textures/entity/villager/villager_baby.png` | 64x64 | 409 |
+| `assets/minecraft/textures/entity/wolf/wolf.png` | 64x32 | 650 |
+| `assets/minecraft/textures/entity/wolf/wolf_angry.png` | 64x32 | 676 |
+| `assets/minecraft/textures/entity/wolf/wolf_angry_baby.png` | 32x32 | 413 |
+| `assets/minecraft/textures/entity/wolf/wolf_armor_crackiness_high.png` | 64x32 | 231 |
+| `assets/minecraft/textures/entity/wolf/wolf_armor_crackiness_low.png` | 64x32 | 138 |
+| `assets/minecraft/textures/entity/wolf/wolf_armor_crackiness_medium.png` | 64x32 | 178 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen.png` | 64x32 | 647 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen_angry.png` | 64x32 | 654 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen_angry_baby.png` | 32x32 | 442 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen_baby.png` | 32x32 | 430 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen_tame.png` | 64x32 | 650 |
+| `assets/minecraft/textures/entity/wolf/wolf_ashen_tame_baby.png` | 32x32 | 432 |
+| `assets/minecraft/textures/entity/wolf/wolf_baby.png` | 32x32 | 406 |
+| `assets/minecraft/textures/entity/wolf/wolf_black.png` | 64x32 | 552 |
+| `assets/minecraft/textures/entity/wolf/wolf_black_angry.png` | 64x32 | 565 |
+| `assets/minecraft/textures/entity/wolf/wolf_black_angry_baby.png` | 32x32 | 359 |
+| `assets/minecraft/textures/entity/wolf/wolf_black_baby.png` | 32x32 | 348 |
+| `assets/minecraft/textures/entity/wolf/wolf_black_tame.png` | 64x32 | 554 |
+| `assets/minecraft/textures/entity/wolf/wolf_black_tame_baby.png` | 32x32 | 349 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut.png` | 64x32 | 715 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut_angry.png` | 64x32 | 713 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut_angry_baby.png` | 32x32 | 464 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut_baby.png` | 32x32 | 459 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut_tame.png` | 64x32 | 704 |
+| `assets/minecraft/textures/entity/wolf/wolf_chestnut_tame_baby.png` | 32x32 | 459 |
+| `assets/minecraft/textures/entity/wolf/wolf_collar.png` | 64x32 | 144 |
+| `assets/minecraft/textures/entity/wolf/wolf_collar_baby.png` | 32x32 | 114 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty.png` | 64x32 | 709 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty_angry.png` | 64x32 | 725 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty_angry_baby.png` | 32x32 | 488 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty_baby.png` | 32x32 | 483 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty_tame.png` | 64x32 | 712 |
+| `assets/minecraft/textures/entity/wolf/wolf_rusty_tame_baby.png` | 32x32 | 486 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy.png` | 64x32 | 586 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy_angry.png` | 64x32 | 605 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy_angry_baby.png` | 32x32 | 411 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy_baby.png` | 32x32 | 401 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy_tame.png` | 64x32 | 592 |
+| `assets/minecraft/textures/entity/wolf/wolf_snowy_tame_baby.png` | 32x32 | 406 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted.png` | 64x32 | 825 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted_angry.png` | 64x32 | 833 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted_angry_baby.png` | 32x32 | 495 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted_baby.png` | 32x32 | 488 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted_tame.png` | 64x32 | 824 |
+| `assets/minecraft/textures/entity/wolf/wolf_spotted_tame_baby.png` | 32x32 | 488 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped.png` | 64x32 | 704 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped_angry.png` | 64x32 | 712 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped_angry_baby.png` | 32x32 | 474 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped_baby.png` | 32x32 | 468 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped_tame.png` | 64x32 | 705 |
+| `assets/minecraft/textures/entity/wolf/wolf_striped_tame_baby.png` | 32x32 | 468 |
+| `assets/minecraft/textures/entity/wolf/wolf_tame.png` | 64x32 | 650 |
+| `assets/minecraft/textures/entity/wolf/wolf_tame_baby.png` | 32x32 | 409 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods.png` | 64x32 | 764 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods_angry.png` | 64x32 | 771 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods_angry_baby.png` | 32x32 | 469 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods_baby.png` | 32x32 | 463 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods_tame.png` | 64x32 | 763 |
+| `assets/minecraft/textures/entity/wolf/wolf_woods_tame_baby.png` | 32x32 | 467 |
+| `assets/minecraft/textures/entity/zombie/zombie.png` | 64x64 | 700 |
+
+## `environment` (5 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/textures/environment/celestial/moon/full_moon.png` | 32x32 | 497 |
+| `assets/minecraft/textures/environment/celestial/sun.png` | 32x32 | 458 |
+| `assets/minecraft/textures/environment/clouds.png` | 256x256 | 3976 |
+| `assets/minecraft/textures/environment/rain.png` | 64x256 | 1745 |
+| `assets/minecraft/textures/environment/snow.png` | 64x256 | 256 |
+
+## `particles` (35 files)
+
+| Asset Path | Size | Bytes |
+|---|---|---|
+| `assets/minecraft/textures/particle/angry.png` | 8x8 | 154 |
+| `assets/minecraft/textures/particle/big_smoke_0.png` | 16x16 | 113 |
+| `assets/minecraft/textures/particle/big_smoke_1.png` | 16x16 | 121 |
+| `assets/minecraft/textures/particle/big_smoke_10.png` | 16x16 | 108 |
+| `assets/minecraft/textures/particle/big_smoke_11.png` | 16x16 | 84 |
+| `assets/minecraft/textures/particle/big_smoke_2.png` | 16x16 | 151 |
+| `assets/minecraft/textures/particle/big_smoke_3.png` | 16x16 | 151 |
+| `assets/minecraft/textures/particle/big_smoke_4.png` | 16x16 | 160 |
+| `assets/minecraft/textures/particle/big_smoke_5.png` | 16x16 | 141 |
+| `assets/minecraft/textures/particle/big_smoke_6.png` | 16x16 | 145 |
+| `assets/minecraft/textures/particle/big_smoke_7.png` | 16x16 | 134 |
+| `assets/minecraft/textures/particle/big_smoke_8.png` | 16x16 | 123 |
+| `assets/minecraft/textures/particle/big_smoke_9.png` | 16x16 | 112 |
+| `assets/minecraft/textures/particle/bubble.png` | 8x8 | 110 |
+| `assets/minecraft/textures/particle/bubble_pop_0.png` | 16x16 | 108 |
+| `assets/minecraft/textures/particle/bubble_pop_1.png` | 16x16 | 109 |
+| `assets/minecraft/textures/particle/bubble_pop_2.png` | 16x16 | 99 |
+| `assets/minecraft/textures/particle/bubble_pop_3.png` | 16x16 | 84 |
+| `assets/minecraft/textures/particle/bubble_pop_4.png` | 16x16 | 83 |
+| `assets/minecraft/textures/particle/flame.png` | 8x8 | 107 |
+| `assets/minecraft/textures/particle/glint.png` | 8x8 | 107 |
+| `assets/minecraft/textures/particle/heart.png` | 8x8 | 121 |
+| `assets/minecraft/textures/particle/note.png` | 8x8 | 101 |
+| `assets/minecraft/textures/particle/spark_0.png` | 8x8 | 78 |
+| `assets/minecraft/textures/particle/spark_1.png` | 8x8 | 85 |
+| `assets/minecraft/textures/particle/spark_2.png` | 8x8 | 90 |
+| `assets/minecraft/textures/particle/spark_3.png` | 8x8 | 91 |
+| `assets/minecraft/textures/particle/spark_4.png` | 8x8 | 97 |
+| `assets/minecraft/textures/particle/spark_5.png` | 8x8 | 96 |
+| `assets/minecraft/textures/particle/spark_6.png` | 8x8 | 94 |
+| `assets/minecraft/textures/particle/spark_7.png` | 8x8 | 96 |
+| `assets/minecraft/textures/particle/splash_0.png` | 8x8 | 82 |
+| `assets/minecraft/textures/particle/splash_1.png` | 8x8 | 79 |
+| `assets/minecraft/textures/particle/splash_2.png` | 8x8 | 75 |
+| `assets/minecraft/textures/particle/splash_3.png` | 8x8 | 78 |

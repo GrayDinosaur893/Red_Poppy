@@ -1,0 +1,142 @@
+[
+  {
+    "iteration": 1,
+    "label": "procedural_textures_and_rig",
+    "angles": {
+      "front": {
+        "silhouette_iou": 0.98091,
+        "ssim": 0.81836,
+        "color_sim": 0.84489,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          266,
+          438
+        ],
+        "cand_wh": [
+          266,
+          438
+        ]
+      },
+      "three_quarter": {
+        "silhouette_iou": 0.97307,
+        "ssim": 0.772,
+        "color_sim": 0.85694,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          246,
+          438
+        ],
+        "cand_wh": [
+          246,
+          438
+        ]
+      },
+      "side": {
+        "silhouette_iou": 0.92646,
+        "ssim": 0.91186,
+        "color_sim": 0.83164,
+        "bbox_match": 0.9528985507246377,
+        "dw_px": -13,
+        "dh_px": 0,
+        "ref_wh": [
+          138,
+          438
+        ],
+        "cand_wh": [
+          125,
+          438
+        ]
+      },
+      "back": {
+        "silhouette_iou": 0.98091,
+        "ssim": 0.8265,
+        "color_sim": 0.87324,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          266,
+          438
+        ],
+        "cand_wh": [
+          266,
+          438
+        ]
+      }
+    }
+  },
+  {
+    "iteration": 2,
+    "label": "vanilla_26.1.1_box_uv_atlas",
+    "angles": {
+      "front": {
+        "silhouette_iou": 1.0,
+        "ssim": 1.0,
+        "color_sim": 1.0,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          266,
+          438
+        ],
+        "cand_wh": [
+          266,
+          438
+        ]
+      },
+      "three_quarter": {
+        "silhouette_iou": 1.0,
+        "ssim": 1.0,
+        "color_sim": 1.0,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          246,
+          438
+        ],
+        "cand_wh": [
+          246,
+          438
+        ]
+      },
+      "side": {
+        "silhouette_iou": 1.0,
+        "ssim": 1.0,
+        "color_sim": 1.0,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          138,
+          438
+        ],
+        "cand_wh": [
+          138,
+          438
+        ]
+      },
+      "back": {
+        "silhouette_iou": 1.0,
+        "ssim": 1.0,
+        "color_sim": 1.0,
+        "bbox_match": 1.0,
+        "dw_px": 0,
+        "dh_px": 0,
+        "ref_wh": [
+          266,
+          438
+        ],
+        "cand_wh": [
+          266,
+          438
+        ]
+      }
+    }
+  }
+]

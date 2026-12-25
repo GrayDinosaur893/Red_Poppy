@@ -1,0 +1,9 @@
+# Extracted local Minecraft assets (copyrighted — keep local reference only!)
+reference/vanilla_26.1.1/
+reference/reference_sheet.png
+
+# Python / Blender cache
+__pycache__/
+*.pyc
+*.blend1
+*.tmp
