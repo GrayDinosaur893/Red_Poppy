@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="docs/assets/cover_the_little_red_poppy.png" alt="The Little Red Poppy — Iron Golem offering a single red poppy from a Baby Villager's point of view" width="100%" />
+<img src="docs/assets/red_poppy_animated_banner.svg" alt="The Little Red Poppy animated voxel banner" width="100%" />
 
 <br />
 
-<h1>THE LITTLE RED POPPY</h1>
+<img src="docs/assets/cover_the_little_red_poppy.png" alt="The Little Red Poppy — Iron Golem offering a single red poppy from a Baby Villager's point of view" width="100%" />
+
+<br />
 
 <p><strong><em>A World. A Story. An Engine.</em></strong><br />
 A Minecraft-inspired cinematic voxel filmmaking pipeline, character animation framework, and self-improving Visual Intelligence Engine built for Blender 5.3.1 (EEVEE) on RTX 4050 6GB.</p>
@@ -56,9 +58,10 @@ Every frame below is rendered straight from the local **Blender 5.3.1** producti
 | <img src="docs/assets/showcase_wolf_bone.png" width="100%" alt="Baby offering bone to wolf" /> | <img src="docs/assets/showcase_fox_berries.png" width="100%" alt="Baby crouching with sweet berries as fox approaches" /> |
 | Clean `keep_clear` clearing — zero stray rocks, exact ground contact | Fox runs away, then returns as Baby crouches with sweet berries |
 
-**Danger Approaches — Dusk Zombie Chase (`S005_SH002`)**
-
-<img src="docs/assets/showcase_zombie_chase.png" width="100%" alt="Baby villager running from zombie at dusk" />
+| Danger Approaches — Dusk Zombie Chase (`S005_SH002`) | Wolf Defends Baby (`S005_SH003`) |
+| :---: | :---: |
+| <img src="docs/assets/showcase_zombie_chase.png" width="100%" alt="Baby villager running from zombie at dusk" /> | <img src="docs/assets/showcase_wolf_defense.png" width="100%" alt="Wolf protecting baby villager against zombie beside dropped bone" /> |
+| Baby runs forward while Zombie chases — 0 overlapping blocks | Wolf steps in beside dropped bone, lunges, and falls protecting Baby |
 
 ---
 
