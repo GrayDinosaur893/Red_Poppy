@@ -231,17 +231,32 @@ async function initWorld() {
   const curLook = targetLook.clone();
   camera.position.copy(targetPos);
 
-  // Crisp 16x16 NearestFilter pixel textures
-  const grassTex = makePixelTex(THREE, ["#4f7f2b", "#5c8f34", "#689d3a", "#457124"], 101, { repeat: [22, 22] });
-  const pathTex  = makePixelTex(THREE, ["#8c6b3e", "#9e7c4c", "#ab8956", "#7d5e35"], 202, { repeat: [1, 14] });
-  const woodTex  = makePixelTex(THREE, ["#a67c4a", "#966d3e", "#b58b57", "#8c6438"], 303, { planks: true, seam: "#5d4226" });
-  const barkTex  = makePixelTex(THREE, ["#66482e", "#593d26", "#735337", "#4f3622"], 404, { bark: true, seam: "#3a2717" });
-  const leafTex  = makePixelTex(THREE, ["#2e5f1e", "#3b7526", "#46892d", "#244d17"], 505);
-  const cobbTex  = makePixelTex(THREE, ["#6e7278", "#80858c", "#5d6167", "#8e9299"], 606, { cobble: true, seam: "#45494f" });
-  const snowTex  = makePixelTex(THREE, ["#e8edf2", "#f4f7fa", "#dce4ed", "#ffffff"], 707);
-  const ironTex  = makePixelTex(THREE, ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"], 808, { ironBands: true });
-  const ironVineTex = makePixelTex(THREE, ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"], 809, { ironBands: true, vines: true });
-  const faceTex  = makeGolemFaceTex(THREE);
+  // === LOAD ACTUAL ORIGINAL PROJECT TEXTURES FROM docs/assets/tex/ (100% same as Blender assets/tex/) ===
+  const tl = new THREE.TextureLoader();
+  function loadRealTex(file, repeat = null) {
+    const tex = tl.load(`assets/tex/${file}`);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    tex.generateMipmaps = false;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    if (repeat) {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeat[0], repeat[1]);
+    }
+    return tex;
+  }
+  const grassTex    = loadRealTex("grass_top.png", [22, 22]);
+  const pathTex     = loadRealTex("path.png", [1, 14]);
+  const woodTex     = loadRealTex("oak_planks.png");
+  const barkTex     = makePixelTex(THREE, ["#66482e", "#593d26", "#735337", "#4f3622"], 404, { bark: true, seam: "#3a2717" });
+  const leafTex     = loadRealTex("leaves.png");
+  const cobbTex     = loadRealTex("cobble.png");
+  const snowTex     = loadRealTex("snow.png");
+  const ironTex     = loadRealTex("golem_body.png");
+  const ironVineTex = loadRealTex("golem_moss.png");
+  const faceTex     = loadRealTex("golem_face_soft.png");
+  const poppyTex    = loadRealTex("poppy_sprite.png");
 
   // Golden-hour sunset lighting with soft PCF shadows + poppy glow
   scene.add(new THREE.HemisphereLight(0xffe1b5, 0x3b4d2b, 0.88));
@@ -421,24 +436,22 @@ async function initWorld() {
   armL.position.set(0, -13 * S, 0);
   offerPivot.add(armL);
 
-  // Single bright red poppy resting upright in the Iron Golem's open hand!
+  // Single actual poppy_sprite.png on crossed alpha-cutout planes (matching Blender make_vanilla_poppy!)
   const poppyGroup = new THREE.Group();
   poppyGroup.position.set(0, -27 * S, 3.2 * S);
   poppyGroup.rotation.x = 1.256;
-  const stemMat = new THREE.MeshStandardMaterial({ color: 0x2f6f26, roughness: 0.85 });
-  const stem = new THREE.Mesh(new THREE.BoxGeometry(1.1 * S, 6.5 * S, 1.1 * S), stemMat);
-  stem.position.y = 3.25 * S;
-  const leafA = new THREE.Mesh(new THREE.BoxGeometry(2.8 * S, 1.0 * S, 1.0 * S), stemMat);
-  leafA.position.set(-1.6 * S, 2.4 * S, 0);
-  const leafB = leafA.clone(); leafB.position.set(1.6 * S, 3.4 * S, 0);
-  const petalMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 0.9 });
-  const pCross1 = new THREE.Mesh(new THREE.BoxGeometry(5.2 * S, 3.4 * S, 1.4 * S), petalMat);
-  pCross1.position.y = 7.4 * S;
-  const pCross2 = new THREE.Mesh(new THREE.BoxGeometry(1.4 * S, 3.4 * S, 5.2 * S), petalMat);
-  pCross2.position.y = 7.4 * S;
-  const core = new THREE.Mesh(new THREE.BoxGeometry(1.8 * S, 1.4 * S, 1.8 * S), new THREE.MeshStandardMaterial({ color: 0x111827 }));
-  core.position.y = 7.8 * S;
-  poppyGroup.add(stem, leafA, leafB, pCross1, pCross2, core);
+  const pPlaneGeo = new THREE.PlaneGeometry(8.5 * S, 10.5 * S);
+  const pPlaneMat = new THREE.MeshStandardMaterial({
+    map: poppyTex,
+    alphaTest: 0.4,
+    side: THREE.DoubleSide,
+    emissive: 0xbe123c,
+    emissiveIntensity: 0.55,
+    roughness: 0.72,
+  });
+  const pp1 = new THREE.Mesh(pPlaneGeo, pPlaneMat); pp1.position.y = 5.2 * S; pp1.rotation.y = Math.PI / 4;
+  const pp2 = new THREE.Mesh(pPlaneGeo, pPlaneMat); pp2.position.y = 5.2 * S; pp2.rotation.y = -Math.PI / 4;
+  poppyGroup.add(pp1, pp2);
   offerPivot.add(poppyGroup);
 
   golem.add(legR, legL, waist, chest, headPivot, armR, offerPivot);
