@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "renderer_mode": "hybrid_2_5d_parallax",
+  "notes": "Central asset registry. Replace any 'type': 'image_plane' entry with 'type': 'gltf' once validated .glb exports are approved.",
+  "assets": [
+    {
+      "id": "hero_iron_golem_scene",
+      "type": "image_plane",
+      "path": "assets/cover_the_little_red_poppy.png",
+      "purpose": "Primary hero cinematic Iron Golem offering one red poppy (Baby Villager POV, golden hour)",
+      "aspect_ratio": "16:9",
+      "transparent": false,
+      "resolution": "1344x756",
+      "hub": "hero",
+      "status": "ready",
+      "source": "Original project artwork (image-generator)",
+      "license": "Original project asset (no Mojang files)"
+    },
+    {
+      "id": "village_family_sheet",
+      "type": "image_plane",
+      "path": "assets/showcase_village_family.png",
+      "purpose": "Full village family & professions midground card (Grandma with bread, Grandpa, Mother, Father, Baby)",
+      "aspect_ratio": "16:2.25",
+      "transparent": false,
+      "resolution": "1920x270",
+      "hub": "village",
+      "status": "ready",
+      "source": "Blender 5.3.1 project render (S001_SH001)",
+      "license": "Original project render"
+    },
+    {
+      "id": "golem_boxuv_sheet",
+      "type": "image_plane",
+      "path": "assets/showcase_golem_boxuv.png",
+      "purpose": "Iron Golem box-UV 4-angle validation placeholder",
+      "aspect_ratio": "16:5",
+      "transparent": false,
+      "resolution": "1024x320",
+      "hub": "characters",
+      "status": "ready",
+      "source": "Blender 5.3.1 project render (iter_02_box_uv)",
+      "license": "Original project render"
+    },
+    {
+      "id": "animation_sheet",
+      "type": "image_plane",
+      "path": "assets/showcase_animation.png",
+      "purpose": "Universal animation framework multi-rig poses",
+      "aspect_ratio": "16:9",
+      "transparent": false,
+      "resolution": "1280x720",
+      "hub": "animation",
+      "status": "ready",
+      "source": "Blender 5.3.1 project render",
+      "license": "Original project render"
+    },
+    {
+      "id": "world_environments_sheet",
+      "type": "image_plane",
+      "path": "assets/showcase_world.png",
+      "purpose": "Modular biome environments backdrop (plains, mountain, forest river, transition)",
+      "aspect_ratio": "16:9",
+      "transparent": false,
+      "resolution": "1280x720",
+      "hub": "cinema",
+      "status": "ready",
+      "source": "Blender 5.3.1 project render",
+      "license": "Original project render"
+    },
+    {
+      "id": "poppy_cutout",
+      "type": "image_plane",
+      "path": "assets/tex/poppy_sprite.png",
+      "purpose": "Original crisp pixel red poppy cutout for subtle foreground depth scatter",
+      "aspect_ratio": "1:1",
+      "transparent": true,
+      "resolution": "16x16",
+      "hub": "hero",
+      "status": "ready",
+      "source": "Original project texture (assets/tex/poppy_sprite.png)",
+      "license": "Original project asset"
+    },
+    {
+      "id": "grass_ground_tex",
+      "type": "texture",
+      "path": "assets/tex/grass_top.png",
+      "purpose": "Subtle 3D foreground valley grounding plane",
+      "aspect_ratio": "1:1",
+      "transparent": false,
+      "resolution": "16x16",
+      "hub": "hero",
+      "status": "ready",
+      "source": "Original project texture (assets/tex/grass_top.png)",
+      "license": "Original project asset"
+    }
+  ]
+}
