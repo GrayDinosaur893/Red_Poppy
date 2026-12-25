@@ -1,0 +1,28 @@
+{
+  "entity": "fox",
+  "version": "1.0.0",
+  "source_model": "net.minecraft.client.model.FoxModel (Java vanilla 48x32 box-UV)",
+  "texture_rel": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/fox/fox.png",
+  "atlas_size": [48, 32],
+  "forward_axis": "-Y",
+  "joints": {
+    "head_pivot": {"pivot_px": [0, -5, 8.5], "parent": "root"},
+    "tail_pivot": {"pivot_px": [0, 6, 8], "parent": "root"},
+    "front_right_leg_pivot": {"pivot_px": [-2, -4, 6], "parent": "root"},
+    "front_left_leg_pivot": {"pivot_px": [2, -4, 6], "parent": "root"},
+    "back_right_leg_pivot": {"pivot_px": [-2, 4, 6], "parent": "root"},
+    "back_left_leg_pivot": {"pivot_px": [2, 4, 6], "parent": "root"}
+  },
+  "parts": {
+    "body": {"size_px": [6, 6, 11], "uv": [24, 15], "center_px": [0, 0.5, 8.5], "joint": "root"},
+    "head": {"size_px": [8, 6, 6], "uv": [1, 5], "center_px": [0, -7, 8.5], "joint": "head_pivot"},
+    "snout": {"size_px": [4, 2, 3], "uv": [6, 18], "center_px": [0, -11.5, 6.5], "joint": "head_pivot"},
+    "ear_r": {"size_px": [2, 2, 1], "uv": [8, 1], "center_px": [-2.5, -7, 12.5], "joint": "head_pivot"},
+    "ear_l": {"size_px": [2, 2, 1], "uv": [15, 1], "center_px": [2.5, -7, 12.5], "joint": "head_pivot"},
+    "tail": {"size_px": [4, 5, 9], "uv": [30, 0], "center_px": [0, 10.5, 8], "joint": "tail_pivot"},
+    "leg_fr": {"size_px": [2, 6, 2], "uv": [13, 24], "center_px": [-2, -4, 3], "joint": "front_right_leg_pivot"},
+    "leg_fl": {"size_px": [2, 6, 2], "uv": [4, 24], "center_px": [2, -4, 3], "joint": "front_left_leg_pivot"},
+    "leg_br": {"size_px": [2, 6, 2], "uv": [13, 24], "center_px": [-2, 4, 3], "joint": "back_right_leg_pivot"},
+    "leg_bl": {"size_px": [2, 6, 2], "uv": [4, 24], "center_px": [2, 4, 3], "joint": "back_left_leg_pivot"}
+  }
+}

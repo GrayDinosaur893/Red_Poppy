@@ -1,0 +1,32 @@
+{
+  "id": "iron_golem",
+  "rig_type": "biped",
+  "spec": "validation/entity_specs/iron_golem.json",
+  "texture": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/iron_golem/iron_golem.png",
+  "available_joints": {
+    "head": "head_pivot",
+    "right_shoulder": "right_shoulder",
+    "left_shoulder": "left_shoulder",
+    "right_hip": "right_hip",
+    "left_hip": "left_hip"
+  },
+  "joint_limits": {
+    "head": {"x": [-35, 35], "y": [-25, 25], "z": [-55, 55]},
+    "right_shoulder": {"x": [-160, 65], "y": [-20, 20], "z": [-30, 30]},
+    "left_shoulder": {"x": [-160, 65], "y": [-20, 20], "z": [-30, 30]},
+    "right_hip": {"x": [-85, 55], "y": [0, 0], "z": [0, 0]},
+    "left_hip": {"x": [-85, 55], "y": [0, 0], "z": [0, 0]}
+  },
+  "ground_contact_parts": ["right_leg", "left_leg"],
+  "supported_motions": [
+    "idle", "walk", "run", "jump", "turn", "look_at_target", "head_tilt",
+    "reach", "grab", "release", "offer", "wave", "crouch", "kneel", "sit"
+  ],
+  "motion_params": {
+    "walk_freq": 0.85,
+    "walk_amp": 24.0,
+    "offer_deg": 72.0,
+    "offer_head_pitch": 10.0,
+    "crouch_drop": 0.12
+  }
+}

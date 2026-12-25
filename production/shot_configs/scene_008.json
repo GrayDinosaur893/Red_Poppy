@@ -1,0 +1,49 @@
+{
+  "scene_id": "scene_008",
+  "title": "The Red Poppy",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S008_SH001",
+      "start_s": 0.0,
+      "end_s": 4.5,
+      "duration_s": 4.5,
+      "env_config": "world/configs/plains_village.json",
+      "lighting": "poppy",
+      "camera": {
+        "mode": "dolly",
+        "composition": "medium",
+        "target": [0.2, -1.5, 1.15],
+        "params": {"az_deg": -24.0, "el_deg": 8.0, "dist0": 7.0, "dist1": 4.4, "lens": 36.0}
+      },
+      "actors": [
+        {"id": "iron_golem", "name": "golem", "start_pos": [1.3, -1.2, 0.0], "end_pos": [1.3, -1.2, 0.0], "yaw_deg": 55.0, "motion": "offer"},
+        {"id": "baby_villager", "name": "baby", "start_pos": [-0.9, -1.6, 0.0], "end_pos": [-0.9, -1.6, 0.0], "yaw_deg": -55.0, "motion": "head_tilt"}
+      ],
+      "props": [
+        {"type": "poppy", "name": "HeroPoppy", "pos": [0.1, -1.8, 0.0], "scale": 1.15, "glow": 1.5}
+      ]
+    },
+    {
+      "shot_id": "S008_SH002",
+      "start_s": 4.5,
+      "end_s": 8.5,
+      "duration_s": 4.0,
+      "env_config": "world/configs/plains_village.json",
+      "lighting": "poppy",
+      "camera": {
+        "mode": "static",
+        "composition": "extreme_close_up",
+        "target": [0.1, -1.8, 0.42],
+        "params": {"az_deg": -18.0, "el_deg": 4.0, "dist": 1.7, "lens": 64.0}
+      },
+      "actors": [
+        {"id": "iron_golem", "name": "golem", "start_pos": [1.3, -1.2, 0.0], "end_pos": [1.3, -1.2, 0.0], "yaw_deg": 55.0, "motion": "offer"},
+        {"id": "baby_villager", "name": "baby", "start_pos": [-0.9, -1.6, 0.0], "end_pos": [-0.9, -1.6, 0.0], "yaw_deg": -55.0, "motion": "idle"}
+      ],
+      "props": [
+        {"type": "poppy", "name": "HeroPoppy", "pos": [0.1, -1.8, 0.0], "scale": 1.15, "glow": 1.6}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "env": "plains_village",
+    "biome": "plains",
+    "seed": 101,
+    "deterministic_ok": true,
+    "fingerprint": "a2d14219e3ef89cc",
+    "terrain_blocks": 484,
+    "structure_blocks": 276,
+    "nature": {
+      "trees": 0,
+      "poppies": 38,
+      "rocks": 5,
+      "blocks": 0,
+      "overlaps": 0
+    },
+    "weather_particles": 0,
+    "max_adjacent_step": 0,
+    "ground_checks": [
+      {
+        "name": "house_west",
+        "expected_z": 0,
+        "actual_z": 0,
+        "delta": 0.0
+      },
+      {
+        "name": "house_east",
+        "expected_z": 0,
+        "actual_z": 0,
+        "delta": 0.0
+      }
+    ],
+    "total_objects": 887,
+    "build_s": 0.1,
+    "render_times_s": {
+      "wide": 1.13,
+      "elevated": 0.26
+    },
+    "vram_post_render": "487 MiB, 6141 MiB"
+  },
+  {
+    "env": "mountain_village",
+    "biome": "snowy_mountain",
+    "seed": 202,
+    "deterministic_ok": true,
+    "fingerprint": "a52f8e50973ab369",
+    "terrain_blocks": 484,
+    "structure_blocks": 276,
+    "nature": {
+      "trees": 1,
+      "poppies": 6,
+      "rocks": 19,
+      "blocks": 66,
+      "overlaps": 0
+    },
+    "weather_particles": 60,
+    "max_adjacent_step": 1,
+    "ground_checks": [
+      {
+        "name": "mtn_house_l",
+        "expected_z": 1,
+        "actual_z": 1,
+        "delta": 0.0
+      },
+      {
+        "name": "mtn_house_r",
+        "expected_z": 2,
+        "actual_z": 2,
+        "delta": 0.0
+      }
+    ],
+    "total_objects": 933,
+    "build_s": 0.11,
+    "render_times_s": {
+      "wide": 0.54,
+      "elevated": 0.26
+    },
+    "vram_post_render": "487 MiB, 6141 MiB"
+  },
+  {
+    "env": "forest_river",
+    "biome": "forest",
+    "seed": 303,
+    "deterministic_ok": true,
+    "fingerprint": "664c29058eca3a24",
+    "terrain_blocks": 605,
+    "structure_blocks": 0,
+    "nature": {
+      "trees": 4,
+      "poppies": 50,
+      "rocks": 19,
+      "blocks": 232,
+      "overlaps": 0
+    },
+    "weather_particles": 0,
+    "max_adjacent_step": 2,
+    "ground_checks": [],
+    "total_objects": 1013,
+    "build_s": 0.11,
+    "render_times_s": {
+      "wide": 0.83,
+      "elevated": 0.44
+    },
+    "vram_post_render": "489 MiB, 6141 MiB"
+  },
+  {
+    "env": "village_forest_transition",
+    "biome": "plains",
+    "seed": 404,
+    "deterministic_ok": true,
+    "fingerprint": "ec752e1eec65603b",
+    "terrain_blocks": 484,
+    "structure_blocks": 138,
+    "nature": {
+      "trees": 1,
+      "poppies": 15,
+      "rocks": 1,
+      "blocks": 58,
+      "overlaps": 0
+    },
+    "weather_particles": 0,
+    "max_adjacent_step": 1,
+    "ground_checks": [
+      {
+        "name": "edge_house",
+        "expected_z": 0,
+        "actual_z": 0,
+        "delta": 0.0
+      }
+    ],
+    "total_objects": 732,
+    "build_s": 0.04,
+    "render_times_s": {
+      "wide": 0.26,
+      "elevated": 0.23
+    },
+    "vram_post_render": "489 MiB, 6141 MiB"
+  }
+]

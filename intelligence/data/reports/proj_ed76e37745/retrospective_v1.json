@@ -1,0 +1,26 @@
+{
+  "project_id": "proj_ed76e37745",
+  "name": "Iron Golem Intelligence Acceptance",
+  "version": 1,
+  "completed_at": "2026-12-25T16:40:38+00:00",
+  "render_count": 3,
+  "defect_count": 3,
+  "resolved_defects": 3,
+  "unresolved_defects": 0,
+  "severity_distribution": {
+    "Critical": 1,
+    "Medium": 1,
+    "High": 1
+  },
+  "experiment_count": 2,
+  "event_count": 15,
+  "promoted_knowledge_keys": [
+    "geometry.edge_sim::iron_golem",
+    "texture.color_sim::iron_golem",
+    "appearance.ssim::iron_golem"
+  ],
+  "limits": [
+    "Retrospective covers recorded database events only.",
+    "Static frame metrics cannot verify audio sync or single-frame motion glitches."
+  ]
+}

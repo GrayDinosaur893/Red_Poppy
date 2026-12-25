@@ -1,0 +1,89 @@
+{
+  "phase2_independent_status": "PENDING_PHASE2",
+  "deterministic_ok": true,
+  "motion_blur_disabled": true,
+  "total_render_s": 4.25,
+  "vram_post_render": "484 MiB, 6141 MiB",
+  "shots": [
+    {
+      "shot": "establishing",
+      "mode": "static",
+      "composition": "establishing",
+      "lighting": "morning",
+      "lens_mm": 24.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 1.28
+    },
+    {
+      "shot": "dolly_in",
+      "mode": "dolly",
+      "composition": "wide",
+      "lighting": "morning",
+      "lens_mm": 28.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 0.33
+    },
+    {
+      "shot": "orbit_left",
+      "mode": "orbit",
+      "composition": "medium",
+      "lighting": "golden_hour",
+      "lens_mm": 38.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 0.55
+    },
+    {
+      "shot": "orbit_right",
+      "mode": "orbit",
+      "composition": "medium",
+      "lighting": "golden_hour",
+      "lens_mm": 38.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 0.41
+    },
+    {
+      "shot": "crane_reveal",
+      "mode": "crane",
+      "composition": "wide",
+      "lighting": "golden_hour",
+      "lens_mm": 28.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 0.34
+    },
+    {
+      "shot": "tracking_side",
+      "mode": "tracking",
+      "composition": "medium",
+      "lighting": "dusk",
+      "lens_mm": 38.0,
+      "dof": false,
+      "motion_blur": false,
+      "render_s": 0.36
+    },
+    {
+      "shot": "close_up_dof",
+      "mode": "static",
+      "composition": "close_up",
+      "lighting": "night",
+      "lens_mm": 52.0,
+      "dof": true,
+      "motion_blur": false,
+      "render_s": 0.45
+    },
+    {
+      "shot": "ecu_poppy_night",
+      "mode": "static",
+      "composition": "extreme_close_up",
+      "lighting": "poppy",
+      "lens_mm": 68.0,
+      "dof": true,
+      "motion_blur": false,
+      "render_s": 0.33
+    }
+  ]
+}

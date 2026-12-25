@@ -1,0 +1,115 @@
+{
+  "spec_version": "1.1.0",
+  "phase2_independent_status": "PENDING_PHASE2",
+  "elapsed_s": 3.21,
+  "uv_check": {
+    "uv_oob": 0,
+    "texel_min": 16.0,
+    "texel_max": 16.0
+  },
+  "pivot_checks": {
+    "head_pivot": {
+      "expected_px": [
+        0,
+        -2,
+        33
+      ],
+      "actual_px": [
+        0.0,
+        -2.0,
+        33.0
+      ],
+      "ok": true
+    },
+    "right_shoulder": {
+      "expected_px": [
+        -11,
+        0,
+        31
+      ],
+      "actual_px": [
+        -11.0,
+        0.0,
+        31.0
+      ],
+      "ok": true
+    },
+    "left_shoulder": {
+      "expected_px": [
+        11,
+        0,
+        31
+      ],
+      "actual_px": [
+        11.0,
+        0.0,
+        31.0
+      ],
+      "ok": true
+    },
+    "right_hip": {
+      "expected_px": [
+        -4.5,
+        0,
+        16
+      ],
+      "actual_px": [
+        -4.5,
+        0.0,
+        16.0
+      ],
+      "ok": true
+    },
+    "left_hip": {
+      "expected_px": [
+        4.5,
+        0,
+        16
+      ],
+      "actual_px": [
+        4.5,
+        0.0,
+        16.0
+      ],
+      "ok": true
+    }
+  },
+  "offering_forward_swing": {
+    "neutral_arm_tip_y": 0.0,
+    "offering_arm_tip_y": -1.664,
+    "delta_y": -1.664,
+    "forward_negative_y_ok": true
+  },
+  "poses": [
+    {
+      "pose": "neutral",
+      "arm_tip_y_blocks": 0.0,
+      "min_z_blocks": 0.0,
+      "min_z_px": 0.0
+    },
+    {
+      "pose": "offering",
+      "arm_tip_y_blocks": -1.664,
+      "min_z_blocks": 0.0,
+      "min_z_px": 0.0
+    },
+    {
+      "pose": "walking",
+      "arm_tip_y_blocks": 0.822,
+      "min_z_blocks": 0.023,
+      "min_z_px": 0.37
+    },
+    {
+      "pose": "turning",
+      "arm_tip_y_blocks": -0.539,
+      "min_z_blocks": 0.0,
+      "min_z_px": 0.0
+    },
+    {
+      "pose": "kneeling_prep",
+      "arm_tip_y_blocks": -1.237,
+      "min_z_blocks": -0.101,
+      "min_z_px": -1.61
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scene_id": "scene_007",
+  "title": "The Iron Golem",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S007_SH001",
+      "start_s": 0.0,
+      "end_s": 4.5,
+      "duration_s": 4.5,
+      "env_config": "world/configs/village_forest_transition.json",
+      "lighting": "night",
+      "camera": {
+        "mode": "reveal",
+        "composition": "medium",
+        "target": [-1.5, -2.0, 1.35],
+        "params": {"az_deg": -24.0, "el_deg": 6.0, "dist": 6.8, "lens": 28.0}
+      },
+      "actors": [
+        {"id": "baby_villager", "name": "baby", "start_pos": [-3.4, -2.0, 0.0], "end_pos": [-3.4, -2.0, 0.0], "yaw_deg": 90.0, "motion": "idle"},
+        {"id": "iron_golem", "name": "golem", "start_pos": [-1.4, -2.0, 0.0], "end_pos": [-1.4, -2.0, 0.0], "yaw_deg": 90.0, "motion": "idle"},
+        {"id": "zombie", "name": "zom", "start_pos": [3.2, -2.0, 0.0], "end_pos": [2.2, -2.0, 0.0], "yaw_deg": -90.0, "motion": "idle"}
+      ],
+      "props": []
+    },
+    {
+      "shot_id": "S007_SH002",
+      "start_s": 4.5,
+      "end_s": 8.0,
+      "duration_s": 3.5,
+      "env_config": "world/configs/village_forest_transition.json",
+      "lighting": "night",
+      "camera": {
+        "mode": "static",
+        "composition": "wide",
+        "target": [0.5, -2.0, 1.2],
+        "params": {"az_deg": -18.0, "el_deg": 10.0, "dist": 10.0, "lens": 30.0}
+      },
+      "actors": [
+        {"id": "iron_golem", "name": "golem", "start_pos": [-1.4, -2.0, 0.0], "end_pos": [-1.4, -2.0, 0.0], "yaw_deg": 90.0, "motion": "idle"},
+        {"id": "zombie", "name": "zom", "start_pos": [2.2, -2.0, 0.0], "end_pos": [6.5, -2.0, 0.0], "yaw_deg": 90.0, "motion": "walk"}
+      ],
+      "props": []
+    }
+  ]
+}

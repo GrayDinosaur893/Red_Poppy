@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation": {
+    "render_id": "rnd_ad403a09ca",
+    "project_id": "proj_ed76e37745",
+    "scene_id": "validation_turntable",
+    "asset_id": "iron_golem",
+    "ref_id": "ref_iron_golem_front_1_0_0",
+    "status": "EVALUATED",
+    "compatibility": {
+      "status": "COMPATIBLE",
+      "issues": []
+    },
+    "metrics": {
+      "geometry": {
+        "silhouette_iou": 0.98091,
+        "bbox_match": 1.0,
+        "edge_sim": 0.17912,
+        "dw_px": 0,
+        "dh_px": 0
+      },
+      "texture": {
+        "color_sim": 0.84489,
+        "sharpness_ref": 708.01,
+        "sharpness_cand": 950.38,
+        "sharpness_ratio": 1.3423
+      },
+      "appearance": {
+        "ssim": 0.81836,
+        "ref_lighting": {
+          "mean_luma": 0.6789,
+          "contrast_std": 0.1609,
+          "highlight_clip_pct": 0.0,
+          "shadow_clip_pct": 0.0
+        },
+        "cand_lighting": {
+          "mean_luma": 0.7781,
+          "contrast_std": 0.1206,
+          "highlight_clip_pct": 0.0,
+          "shadow_clip_pct": 0.0
+        },
+        "luma_delta": 0.0992
+      },
+      "camera": {
+        "subject_present": true,
+        "headroom_pct": 0.084,
+        "center_offset_x": -0.001
+      },
+      "limitations": [
+        "Source-derived reference comparison cannot replace independent in-game screenshots.",
+        "Static frame metrics cannot detect single-frame motion glitches or verify audio."
+      ]
+    },
+    "comparison_image_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_ad403a09ca\\iron_golem_front_comparison.png",
+    "heatmap_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_ad403a09ca\\iron_golem_front_heatmap.png",
+    "created_at": "2026-12-25T16:40:37+00:00"
+  },
+  "defects": [
+    {
+      "defect_id": "def_e9fb2814e2",
+      "project_id": "proj_ed76e37745",
+      "scene_id": "validation_turntable",
+      "render_id": "rnd_ad403a09ca",
+      "asset_id": "iron_golem",
+      "category": "geometry.edge_sim",
+      "description": "Edge contour mismatch: measured 17.91% vs min 85.00%",
+      "severity": "Critical",
+      "measured_value": 0.17912,
+      "expected_value": 0.85,
+      "threshold": 0.85,
+      "diff_value": 0.67088,
+      "confidence": 0.92,
+      "evidence_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_ad403a09ca\\iron_golem_front_comparison.png",
+      "location": "iron_golem",
+      "possible_causes_json": "[]",
+      "first_detected_version": "iter_01_procedural",
+      "status": "confirmed",
+      "resolution_history_json": "[{\"ts\": \"2026-12-25T16:40:37+00:00\", \"status\": \"detected\", \"note\": \"Auto-detected from rnd_ad403a09ca\"}]",
+      "created_at": "2026-12-25T16:40:37+00:00",
+      "updated_at": "2026-12-25T16:40:37+00:00"
+    },
+    {
+      "defect_id": "def_e9ccb1171c",
+      "project_id": "proj_ed76e37745",
+      "scene_id": "validation_turntable",
+      "render_id": "rnd_ad403a09ca",
+      "asset_id": "iron_golem",
+      "category": "texture.color_sim",
+      "description": "Color/texture similarity below threshold: measured 84.49% vs min 94.00%",
+      "severity": "Medium",
+      "measured_value": 0.84489,
+      "expected_value": 0.94,
+      "threshold": 0.94,
+      "diff_value": 0.09511,
+      "confidence": 0.92,
+      "evidence_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_ad403a09ca\\iron_golem_front_comparison.png",
+      "location": "iron_golem",
+      "possible_causes_json": "[]",
+      "first_detected_version": "iter_01_procedural",
+      "status": "confirmed",
+      "resolution_history_json": "[{\"ts\": \"2026-12-25T16:40:37+00:00\", \"status\": \"detected\", \"note\": \"Auto-detected from rnd_ad403a09ca\"}]",
+      "created_at": "2026-12-25T16:40:37+00:00",
+      "updated_at": "2026-12-25T16:40:37+00:00"
+    },
+    {
+      "defect_id": "def_32669731a6",
+      "project_id": "proj_ed76e37745",
+      "scene_id": "validation_turntable",
+      "render_id": "rnd_ad403a09ca",
+      "asset_id": "iron_golem",
+      "category": "appearance.ssim",
+      "description": "Structural similarity (SSIM) below threshold: measured 81.84% vs min 92.00%",
+      "severity": "High",
+      "measured_value": 0.81836,
+      "expected_value": 0.92,
+      "threshold": 0.92,
+      "diff_value": 0.10164,
+      "confidence": 0.92,
+      "evidence_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_ad403a09ca\\iron_golem_front_comparison.png",
+      "location": "iron_golem",
+      "possible_causes_json": "[]",
+      "first_detected_version": "iter_01_procedural",
+      "status": "confirmed",
+      "resolution_history_json": "[{\"ts\": \"2026-12-25T16:40:37+00:00\", \"status\": \"detected\", \"note\": \"Auto-detected from rnd_ad403a09ca\"}]",
+      "created_at": "2026-12-25T16:40:37+00:00",
+      "updated_at": "2026-12-25T16:40:37+00:00"
+    }
+  ],
+  "diagnoses": [
+    {
+      "diagnosis_id": "diag_3c0c9cb3d7",
+      "defect_id": "def_e9fb2814e2",
+      "hypothesis": "Silhouette edges or internal limb creases do not align with reference.",
+      "supporting_evidence_json": "[\"Measured 17.91% < threshold 85.00% (gap 67.09%)\"]",
+      "contradicting_evidence_json": "[]",
+      "confidence": 0.68,
+      "files_involved_json": "[\"validation/mc_box_uv.py\", \"camera_system/rig.py\"]",
+      "recommended_test": "Check camera focal length and part offsets against reference view.",
+      "is_proven": 0,
+      "created_at": "2026-12-25T16:40:37+00:00"
+    },
+    {
+      "diagnosis_id": "diag_320cdd9f3d",
+      "defect_id": "def_e9ccb1171c",
+      "hypothesis": "Procedural or mis-mapped UV texture instead of exact vanilla box-UV atlas coordinates.",
+      "supporting_evidence_json": "[\"Measured 84.49% < threshold 94.00% (gap 9.51%)\"]",
+      "contradicting_evidence_json": "[]",
+      "confidence": 0.84,
+      "files_involved_json": "[\"validation/mc_box_uv.py\", \"world/vanilla_mats.py\"]",
+      "recommended_test": "Verify atlas_size, UV offsets, and Closest texture interpolation.",
+      "is_proven": 0,
+      "created_at": "2026-12-25T16:40:37+00:00"
+    },
+    {
+      "diagnosis_id": "diag_6843ecc37d",
+      "defect_id": "def_32669731a6",
+      "hypothesis": "Combined geometry + texture + shading divergence from reference.",
+      "supporting_evidence_json": "[\"Measured 81.84% < threshold 92.00% (gap 10.16%)\"]",
+      "contradicting_evidence_json": "[]",
+      "confidence": 0.72,
+      "files_involved_json": "[\"validation/mc_box_uv.py\", \"engine/shaders.py\"]",
+      "recommended_test": "Inspect diff heatmap to isolate silhouette edge error vs interior UV error.",
+      "is_proven": 0,
+      "created_at": "2026-12-25T16:40:37+00:00"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_16f259810d",
+      "project_id": "proj_ed76e37745",
+      "problem": "Edge contour mismatch: measured 17.91% vs min 85.00%",
+      "baseline_config_json": "{\"model_builder\": \"procedural\"}",
+      "candidate_name": "box_uv_vanilla_spec",
+      "candidate_config_json": "{\"model_builder\": \"validation/mc_box_uv.py\", \"interpolation\": \"Closest\"}",
+      "quality_delta": 0.45,
+      "render_time_delta_pct": 2.0,
+      "vram_delta_mb": 4.0,
+      "complexity": "Medium",
+      "risk": "Low",
+      "pareto_optimal": 1,
+      "status": "Tested",
+      "notes": "Compared against iter_02_box_uv real render.",
+      "created_at": "2026-12-25T16:40:37+00:00"
+    },
+    {
+      "experiment_id": "exp_b6387dd45c",
+      "project_id": "proj_ed76e37745",
+      "problem": "Edge contour mismatch: measured 17.91% vs min 85.00%",
+      "baseline_config_json": "{\"model_builder\": \"procedural\"}",
+      "candidate_name": "manual_proportion_tweak",
+      "candidate_config_json": "{\"model_builder\": \"procedural\", \"proportion_adjust\": true}",
+      "quality_delta": 0.14,
+      "render_time_delta_pct": 0.0,
+      "vram_delta_mb": 0.0,
+      "complexity": "Low",
+      "risk": "Medium",
+      "pareto_optimal": 1,
+      "status": "Tested",
+      "notes": "Compared against iter_02_box_uv real render.",
+      "created_at": "2026-12-25T16:40:37+00:00"
+    }
+  ],
+  "performance": {
+    "duration_s": 0.888,
+    "sample_count": 2,
+    "peak_ram_mb": 13695.6,
+    "avg_cpu_pct": 19.1,
+    "peak_vram_mb": 1484.0,
+    "vram_total_mb": 6141.0,
+    "avg_gpu_util_pct": 1.0,
+    "peak_gpu_temp_c": 61.0,
+    "bottlenecks": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scene_id": "scene_003",
+  "title": "Forest Adventure",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S003_SH001",
+      "start_s": 0.0,
+      "end_s": 4.5,
+      "duration_s": 4.5,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "forest",
+      "camera": {
+        "mode": "dolly",
+        "composition": "establishing",
+        "target": [0.0, 0.0, 1.2],
+        "params": {"az_deg": -26.0, "el_deg": 24.0, "dist0": 18.0, "dist1": 11.5, "lens": 28.0}
+      },
+      "actors": [],
+      "props": [
+        {"type": "poppy", "name": "StreamPoppy", "pos": [1.2, 3.2, 0.0], "scale": 1.0, "glow": 0.7}
+      ]
+    },
+    {
+      "shot_id": "S003_SH002",
+      "start_s": 4.5,
+      "end_s": 8.5,
+      "duration_s": 4.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "forest",
+      "camera": {
+        "mode": "tracking",
+        "composition": "medium",
+        "target_actor": "baby",
+        "target_z": 0.7,
+        "params": {"offset": [-2.2, -5.2, 1.4], "lens": 34.0}
+      },
+      "actors": [
+        {"id": "baby_villager", "name": "baby", "start_pos": [-4.5, -3.8, 0.0], "end_pos": [2.2, -3.8, 0.0], "yaw_deg": 90.0, "motion": "walk"}
+      ],
+      "props": [
+        {"type": "poppy", "name": "BankPoppy", "pos": [2.8, -3.2, 0.0], "scale": 1.0, "glow": 0.75}
+      ]
+    }
+  ]
+}

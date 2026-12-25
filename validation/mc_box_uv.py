@@ -1,4 +1,4 @@
-"""Reusable authentic Minecraft Java box-UV entity builder for Blender (NO armatures).
+"""Reusable authentic Minecraft Java box-UV entity builder with built-in joint pivots (NO armatures).
 
 Maps every face of every box directly onto the exact pixel rectangle in the official
 vanilla entity texture atlas using standard Minecraft ModelPart.Cube box-UV layout:
@@ -10,6 +10,14 @@ vanilla entity texture atlas using standard Minecraft ModelPart.Cube box-UV layo
     front  : (u + d,         v + d, w, h)
     left   : (u + d + w,     v + d, d, h)
     back   : (u + d + w + d, v + d, w, h)
+
+Supports optional `joints` in the JSON spec:
+  "joints": {
+    "right_shoulder": {"pivot_px": [-11, 0, 31], "parent": "root"}
+  }
+and optional `"joint": "right_shoulder"` on any part.
+Parts are positioned in world-relative pixel coordinates at rest, then parented
+under their joint empty so rest geometry & UVs stay 100% pixel-identical to vanilla.
 
 1 block = 16 px (1 px = 1/16 Blender unit). Always Closest interpolation.
 """
@@ -58,7 +66,17 @@ def _uv_rect(u0, v0, rw, rh, atlas_w, atlas_h):
     return [(u_min, v_min), (u_max, v_min), (u_max, v_max), (u_min, v_max)]
 
 
-def build_box_uv_part(name: str, size_px, uv_origin, atlas_w, atlas_h, mat, center_px=(0, 0, 0), parent=None):
+def build_box_uv_part(
+    name: str,
+    size_px,
+    uv_origin,
+    atlas_w,
+    atlas_h,
+    mat,
+    center_px=(0, 0, 0),
+    parent=None,
+    parent_pivot_px=(0, 0, 0),
+):
     """Create a box mesh using exact Minecraft Java box-UV coordinates (front = -Y, up = +Z)."""
     w, h, d = size_px
     u, v = uv_origin
@@ -68,12 +86,11 @@ def build_box_uv_part(name: str, size_px, uv_origin, atlas_w, atlas_h, mat, cent
         (-sx, -sy, -sz), (sx, -sy, -sz), (sx, sy, -sz), (-sx, sy, -sz),
         (-sx, -sy,  sz), (sx, -sy,  sz), (sx, sy,  sz), (-sx, sy,  sz),
     ]
-    # Order matches our UV rect assignment below
     faces = [
         (0, 1, 5, 4),  # front (-Y)
-        (1, 2, 6, 5),  # left / +X side
+        (1, 2, 6, 5),  # left (+X)
         (2, 3, 7, 6),  # back (+Y)
-        (3, 0, 4, 7),  # right / -X side
+        (3, 0, 4, 7),  # right (-X)
         (4, 5, 6, 7),  # top (+Z)
         (3, 2, 1, 0),  # bottom (-Z)
     ]
@@ -96,7 +113,11 @@ def build_box_uv_part(name: str, size_px, uv_origin, atlas_w, atlas_h, mat, cent
 
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
-    obj.location = (center_px[0] * PX, center_px[1] * PX, center_px[2] * PX)
+    obj.location = (
+        (center_px[0] - parent_pivot_px[0]) * PX,
+        (center_px[1] - parent_pivot_px[1]) * PX,
+        (center_px[2] - parent_pivot_px[2]) * PX,
+    )
     obj.data.materials.append(mat)
     if parent is not None:
         obj.parent = parent
@@ -112,8 +133,32 @@ def build_from_spec(spec_path: Path, tex_path: Path, name: str | None = None, lo
     bpy.context.collection.objects.link(root)
     root.location = loc
 
-    parts = {"root": root, "spec": spec, "material": mat}
+    joints_spec = spec.get("joints", {})
+    joints = {"root": root}
+    joint_pivots_px = {"root": (0.0, 0.0, 0.0)}
+
+    # Create built-in joint pivot empties cleanly
+    for jname, jinfo in joints_spec.items():
+        parent_name = jinfo.get("parent", "root")
+        parent_obj = joints[parent_name]
+        parent_px = joint_pivots_px[parent_name]
+        piv_px = tuple(jinfo["pivot_px"])
+
+        jobj = bpy.data.objects.new(f"{ename}_{jname}", None)
+        jobj.empty_display_size = 0.20
+        bpy.context.collection.objects.link(jobj)
+        jobj.parent = parent_obj
+        jobj.location = (
+            (piv_px[0] - parent_px[0]) * PX,
+            (piv_px[1] - parent_px[1]) * PX,
+            (piv_px[2] - parent_px[2]) * PX,
+        )
+        joints[jname] = jobj
+        joint_pivots_px[jname] = piv_px
+
+    parts = {"root": root, "joints": joints, "spec": spec, "material": mat}
     for pname, pinfo in spec["parts"].items():
+        jname = pinfo.get("joint", "root")
         obj = build_box_uv_part(
             f"{ename}_{pname}",
             size_px=pinfo["size_px"],
@@ -122,7 +167,8 @@ def build_from_spec(spec_path: Path, tex_path: Path, name: str | None = None, lo
             atlas_h=ah,
             mat=mat,
             center_px=pinfo["center_px"],
-            parent=root,
+            parent=joints[jname],
+            parent_pivot_px=joint_pivots_px[jname],
         )
         parts[pname] = obj
     return parts

@@ -1,0 +1,108 @@
+{
+  "id": "villager_grandma",
+  "rig_type": "villager",
+  "spec": "validation/entity_specs/adult_villager.json",
+  "texture": "reference/villager_grandma_composited.png",
+  "available_joints": {
+    "head": "head_pivot",
+    "right_shoulder": "arms_pivot",
+    "left_shoulder": "arms_pivot",
+    "right_hip": "right_hip",
+    "left_hip": "left_hip"
+  },
+  "joint_limits": {
+    "head": {
+      "x": [
+        -40,
+        40
+      ],
+      "y": [
+        -28,
+        28
+      ],
+      "z": [
+        -60,
+        60
+      ]
+    },
+    "right_shoulder": {
+      "x": [
+        -65,
+        35
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "left_shoulder": {
+      "x": [
+        -65,
+        35
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "right_hip": {
+      "x": [
+        -55,
+        55
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "left_hip": {
+      "x": [
+        -55,
+        55
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    }
+  },
+  "ground_contact_parts": [
+    "right_leg",
+    "left_leg"
+  ],
+  "supported_motions": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "turn",
+    "look_at_target",
+    "head_tilt",
+    "offer",
+    "crouch",
+    "sit"
+  ],
+  "motion_params": {
+    "walk_freq": 1.15,
+    "walk_amp": 24.0,
+    "offer_deg": 42.0,
+    "offer_head_pitch": -10.0,
+    "crouch_drop": 0.12
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "scene_id": "scene_005",
+  "title": "Danger Approaches",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S005_SH001",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "duration_s": 4.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "dusk",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "medium",
+        "target_actor": "zom",
+        "target_z": 1.05,
+        "params": {"az_deg": 0.0, "el_deg": 16.0, "dist0": 7.2, "dist1": 4.6, "lens": 34.0}
+      },
+      "actors": [
+        {"id": "zombie", "name": "zom", "start_pos": [0.8, 5.2, 0.0], "end_pos": [-2.2, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"}
+      ],
+      "props": []
+    },
+    {
+      "shot_id": "S005_SH002",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "duration_s": 4.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "dusk",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "wide",
+        "target": [-3.0, 5.2, 0.8],
+        "params": {"az_deg": 0.0, "el_deg": 18.0, "dist0": 8.6, "dist1": 7.2, "lens": 30.0, "shake_amp": 0.03}
+      },
+      "actors": [
+        {"id": "baby_villager", "name": "baby", "start_pos": [-2.2, 5.2, 0.0], "end_pos": [-6.4, 5.2, 0.0], "yaw_deg": -90.0, "motion": "run"},
+        {"id": "zombie", "name": "zom", "start_pos": [1.4, 5.2, 0.0], "end_pos": [-3.0, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"}
+      ],
+      "props": []
+    },
+    {
+      "shot_id": "S005_SH003",
+      "start_s": 8.0,
+      "end_s": 12.0,
+      "duration_s": 4.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "dusk",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "medium",
+        "target": [-1.2, 5.2, 0.72],
+        "params": {"az_deg": 0.0, "el_deg": 18.0, "dist0": 7.6, "dist1": 5.4, "lens": 34.0}
+      },
+      "actors": [
+        {
+          "id": "baby_villager",
+          "name": "baby",
+          "start_pos": [-4.4, 5.2, 0.0],
+          "end_pos": [-5.2, 5.2, 0.0],
+          "yaw_deg": 90.0,
+          "motion": "crouch"
+        },
+        {
+          "id": "wolf",
+          "name": "wolf1",
+          "waypoints": [
+            {"u": 0.0, "pos": [-2.4, 5.2, 0.0], "yaw_deg": 90.0, "motion": "run"},
+            {"u": 0.35, "pos": [-0.8, 5.2, 0.0], "yaw_deg": 90.0, "motion": "jump"},
+            {"u": 0.55, "pos": [-1.1, 5.2, 0.0], "yaw_deg": 90.0, "motion": "lie_down"},
+            {"u": 1.0, "pos": [-1.1, 5.2, 0.0], "yaw_deg": 90.0, "motion": "lie_down"}
+          ]
+        },
+        {
+          "id": "zombie",
+          "name": "zom",
+          "waypoints": [
+            {"u": 0.0, "pos": [1.6, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"},
+            {"u": 0.45, "pos": [0.1, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"},
+            {"u": 1.0, "pos": [-0.4, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"}
+          ]
+        }
+      ],
+      "props": [
+        {"type": "bone", "name": "DroppedBone", "pos": [-1.9, 5.2, 0.12], "auto_ground": true, "scale": 0.9, "yaw_deg": 25.0, "glow": 0.12}
+      ]
+    }
+  ]
+}

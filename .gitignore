@@ -1,6 +1,14 @@
-# Extracted local Minecraft assets (copyrighted — keep local reference only!)
+# Extracted / derived local Minecraft assets (copyrighted — keep local only!)
 reference/vanilla_26.1.1/
 reference/reference_sheet.png
+reference/*_composited.png
+
+# Heavy render frames & generated preview videos / audio
+production/previews/_frames/
+production/previews/*.mp4
+production/final/*.mp4
+production/strips/
+audio/*.mp3
 
 # Python / Blender cache
 __pycache__/

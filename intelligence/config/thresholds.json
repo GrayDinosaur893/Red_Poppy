@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "default": {
+    "silhouette_iou_min": 0.90,
+    "ssim_min": 0.85,
+    "color_sim_min": 0.90,
+    "bbox_match_min": 0.92,
+    "edge_sim_min": 0.78,
+    "highlight_clip_max": 0.12,
+    "shadow_clip_max": 0.25,
+    "temporal_flicker_max": 0.18
+  },
+  "assets": {
+    "iron_golem": {
+      "silhouette_iou_min": 0.96,
+      "ssim_min": 0.92,
+      "color_sim_min": 0.94,
+      "bbox_match_min": 0.95,
+      "edge_sim_min": 0.85
+    }
+  },
+  "change_log": [
+    {"version": "1.0.0", "date": "2026-12-25", "reason": "Initial conservative thresholds aligned with Iron Golem box-UV validation target."}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "build_s": 0.55,
+  "vram_post_render": "576 MiB, 6141 MiB",
+  "render_times_s": {
+    "ground_village": 7.25,
+    "elevated_village": 1.3,
+    "wide_establishing": 0.9,
+    "hero_to_mid": 0.87,
+    "mid_to_horizon": 0.67,
+    "horizon_back_360": 0.93
+  },
+  "outer_horizon_blocks": "512x512",
+  "midground_faces": {
+    "grass": 3359,
+    "stone": 1908,
+    "snow": 218,
+    "dirt": 1408
+  },
+  "trees_instanced": 64,
+  "blender_objects": 4359,
+  "peaks": 7
+}

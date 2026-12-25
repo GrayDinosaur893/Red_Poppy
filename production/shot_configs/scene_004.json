@@ -1,0 +1,134 @@
+{
+  "scene_id": "scene_004",
+  "title": "Meeting Wildlife (Wolf Bone & Fox Berries)",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S004_SH001",
+      "start_s": 0.0,
+      "end_s": 4.5,
+      "duration_s": 4.5,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "forest",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "medium",
+        "target": [-3.0, 5.2, 0.72],
+        "params": {"az_deg": 0.0, "el_deg": 18.0, "dist0": 6.2, "dist1": 4.4, "lens": 34.0}
+      },
+      "actors": [
+        {
+          "id": "baby_villager",
+          "name": "baby",
+          "start_pos": [-4.4, 5.2, 0.0],
+          "end_pos": [-4.4, 5.2, 0.0],
+          "yaw_deg": 90.0,
+          "motion": "offer"
+        },
+        {
+          "id": "wolf",
+          "name": "wolf1",
+          "waypoints": [
+            {"u": 0.0, "pos": [-0.9, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"},
+            {"u": 0.55, "pos": [-2.3, 5.2, 0.0], "yaw_deg": -90.0, "motion": "sit"},
+            {"u": 1.0, "pos": [-2.3, 5.2, 0.0], "yaw_deg": -90.0, "motion": "sit"}
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "bone",
+          "name": "WolfBone",
+          "start_pos": [-3.75, 5.2, 0.55],
+          "end_pos": [-2.9, 5.2, 0.45],
+          "auto_ground": true,
+          "scale": 1.25,
+          "yaw_deg": 12.0,
+          "glow": 0.18
+        }
+      ]
+    },
+    {
+      "shot_id": "S004_SH002",
+      "start_s": 4.5,
+      "end_s": 8.5,
+      "duration_s": 4.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "forest",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "wide",
+        "target": [-2.4, 5.2, 0.72],
+        "params": {"az_deg": 0.0, "el_deg": 18.0, "dist0": 8.0, "dist1": 6.6, "lens": 30.0}
+      },
+      "actors": [
+        {
+          "id": "baby_villager",
+          "name": "baby",
+          "start_pos": [-5.0, 5.2, 0.0],
+          "end_pos": [-3.8, 5.2, 0.0],
+          "yaw_deg": 90.0,
+          "motion": "walk"
+        },
+        {
+          "id": "fox",
+          "name": "fox1",
+          "waypoints": [
+            {"u": 0.0, "pos": [-2.7, 5.2, 0.0], "yaw_deg": -90.0, "motion": "idle"},
+            {"u": 0.2, "pos": [-2.7, 5.2, 0.0], "yaw_deg": 90.0, "motion": "run"},
+            {"u": 1.0, "pos": [1.6, 5.2, 0.0], "yaw_deg": 90.0, "motion": "run"}
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "shot_id": "S004_SH003",
+      "start_s": 8.5,
+      "end_s": 13.5,
+      "duration_s": 5.0,
+      "env_config": "world/configs/forest_river.json",
+      "lighting": "forest",
+      "auto_ground": true,
+      "camera": {
+        "mode": "dolly",
+        "composition": "medium",
+        "target": [-2.8, 5.2, 0.65],
+        "params": {"az_deg": 0.0, "el_deg": 18.0, "dist0": 6.6, "dist1": 4.4, "lens": 34.0}
+      },
+      "actors": [
+        {
+          "id": "baby_villager",
+          "name": "baby",
+          "start_pos": [-4.4, 5.2, 0.0],
+          "end_pos": [-4.4, 5.2, 0.0],
+          "yaw_deg": 90.0,
+          "motion": "crouch"
+        },
+        {
+          "id": "fox",
+          "name": "fox1",
+          "waypoints": [
+            {"u": 0.0, "pos": [0.2, 5.2, 0.0], "yaw_deg": -90.0, "motion": "idle"},
+            {"u": 0.25, "pos": [0.2, 5.2, 0.0], "yaw_deg": -90.0, "motion": "walk"},
+            {"u": 0.85, "pos": [-2.6, 5.2, 0.0], "yaw_deg": -90.0, "motion": "sit"},
+            {"u": 1.0, "pos": [-2.6, 5.2, 0.0], "yaw_deg": -90.0, "motion": "sit"}
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "sweet_berries",
+          "name": "SweetBerries",
+          "start_pos": [-3.7, 5.2, 0.45],
+          "end_pos": [-3.35, 5.2, 0.42],
+          "auto_ground": true,
+          "scale": 1.15,
+          "glow": 0.22
+        }
+      ]
+    }
+  ]
+}

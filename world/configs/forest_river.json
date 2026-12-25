@@ -1,0 +1,18 @@
+{
+  "name": "forest_river",
+  "biome": "forest",
+  "seed": 303,
+  "width": 22,
+  "depth": 22,
+  "terrain_profile": "forest_river",
+  "amplitude": 1.6,
+  "water_level": 0,
+  "lighting": "forest",
+  "weather": "clear",
+  "paths": [],
+  "structures": [],
+  "cameras": {
+    "wide": {"center": [0, 0, 1.5], "dist": 19.0, "az_deg": -24, "el_deg": 22, "lens": 28},
+    "elevated": {"center": [0, 0, 1.5], "dist": 22.0, "az_deg": 35, "el_deg": 44, "lens": 28}
+  }
+}

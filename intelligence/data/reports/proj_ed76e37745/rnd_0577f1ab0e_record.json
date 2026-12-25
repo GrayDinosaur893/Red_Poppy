@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation": {
+    "render_id": "rnd_0577f1ab0e",
+    "project_id": "proj_ed76e37745",
+    "scene_id": "validation_turntable",
+    "asset_id": "iron_golem",
+    "ref_id": "ref_iron_golem_front_1_0_0",
+    "status": "EVALUATED",
+    "compatibility": {
+      "status": "COMPATIBLE",
+      "issues": []
+    },
+    "metrics": {
+      "geometry": {
+        "silhouette_iou": 1.0,
+        "bbox_match": 1.0,
+        "edge_sim": 1.0,
+        "dw_px": 0,
+        "dh_px": 0
+      },
+      "texture": {
+        "color_sim": 1.0,
+        "sharpness_ref": 708.01,
+        "sharpness_cand": 708.01,
+        "sharpness_ratio": 1.0
+      },
+      "appearance": {
+        "ssim": 1.0,
+        "ref_lighting": {
+          "mean_luma": 0.6789,
+          "contrast_std": 0.1609,
+          "highlight_clip_pct": 0.0,
+          "shadow_clip_pct": 0.0
+        },
+        "cand_lighting": {
+          "mean_luma": 0.6789,
+          "contrast_std": 0.1609,
+          "highlight_clip_pct": 0.0,
+          "shadow_clip_pct": 0.0
+        },
+        "luma_delta": 0.0
+      },
+      "camera": {
+        "subject_present": true,
+        "headroom_pct": 0.084,
+        "center_offset_x": -0.001
+      },
+      "limitations": [
+        "Source-derived reference comparison cannot replace independent in-game screenshots.",
+        "Static frame metrics cannot detect single-frame motion glitches or verify audio."
+      ]
+    },
+    "comparison_image_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_0577f1ab0e\\iron_golem_front_comparison.png",
+    "heatmap_path": "E:\\story-engine-workspace\\red-poppy\\intelligence\\data\\evidence\\proj_ed76e37745\\rnd_0577f1ab0e\\iron_golem_front_heatmap.png",
+    "created_at": "2026-12-25T16:40:38+00:00"
+  },
+  "defects": [],
+  "diagnoses": [],
+  "experiments": [],
+  "performance": {}
+}

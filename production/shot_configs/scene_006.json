@@ -1,0 +1,27 @@
+{
+  "scene_id": "scene_006",
+  "title": "The Escape",
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "S006_SH001",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "duration_s": 4.0,
+      "env_config": "world/configs/village_forest_transition.json",
+      "lighting": "night",
+      "camera": {
+        "mode": "follow",
+        "composition": "wide",
+        "target_actor": "baby",
+        "target_z": 0.9,
+        "params": {"offset": [-1.5, -7.2, 1.6], "lens": 30.0}
+      },
+      "actors": [
+        {"id": "baby_villager", "name": "baby", "start_pos": [3.5, -2.0, 0.0], "end_pos": [-1.8, -2.0, 0.0], "yaw_deg": -90.0, "motion": "run"},
+        {"id": "iron_golem", "name": "golem", "start_pos": [-3.0, -2.0, 0.0], "end_pos": [-3.0, -2.0, 0.0], "yaw_deg": 90.0, "motion": "idle"}
+      ],
+      "props": []
+    }
+  ]
+}

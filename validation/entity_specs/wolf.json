@@ -1,0 +1,29 @@
+{
+  "entity": "wolf",
+  "version": "1.0.0",
+  "source_model": "net.minecraft.client.model.WolfModel (Java vanilla 64x32 box-UV)",
+  "texture_rel": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/wolf/wolf.png",
+  "atlas_size": [64, 32],
+  "forward_axis": "-Y",
+  "joints": {
+    "head_pivot": {"pivot_px": [0, -7, 10.5], "parent": "root"},
+    "tail_pivot": {"pivot_px": [0, 8, 10.5], "parent": "root"},
+    "front_right_leg_pivot": {"pivot_px": [-2.5, -4, 8], "parent": "root"},
+    "front_left_leg_pivot": {"pivot_px": [2.5, -4, 8], "parent": "root"},
+    "back_right_leg_pivot": {"pivot_px": [-2.5, 6, 8], "parent": "root"},
+    "back_left_leg_pivot": {"pivot_px": [2.5, 6, 8], "parent": "root"}
+  },
+  "parts": {
+    "upper_body": {"size_px": [8, 7, 6], "uv": [21, 0], "center_px": [0, -3.5, 10], "joint": "root"},
+    "body": {"size_px": [6, 6, 9], "uv": [18, 14], "center_px": [0, 4, 10], "joint": "root"},
+    "head": {"size_px": [6, 6, 4], "uv": [0, 0], "center_px": [0, -9, 10.5], "joint": "head_pivot"},
+    "snout": {"size_px": [3, 3, 4], "uv": [0, 10], "center_px": [0, -13, 9.5], "joint": "head_pivot"},
+    "ear_r": {"size_px": [2, 2, 1], "uv": [16, 14], "center_px": [-2, -9, 14.5], "joint": "head_pivot"},
+    "ear_l": {"size_px": [2, 2, 1], "uv": [16, 14], "center_px": [2, -9, 14.5], "joint": "head_pivot"},
+    "tail": {"size_px": [2, 2, 8], "uv": [9, 18], "center_px": [0, 12.5, 9.5], "joint": "tail_pivot"},
+    "leg_fr": {"size_px": [2, 8, 2], "uv": [0, 18], "center_px": [-2.5, -4, 4], "joint": "front_right_leg_pivot"},
+    "leg_fl": {"size_px": [2, 8, 2], "uv": [0, 18], "center_px": [2.5, -4, 4], "joint": "front_left_leg_pivot"},
+    "leg_br": {"size_px": [2, 8, 2], "uv": [0, 18], "center_px": [-2.5, 6, 4], "joint": "back_right_leg_pivot"},
+    "leg_bl": {"size_px": [2, 8, 2], "uv": [0, 18], "center_px": [2.5, 6, 4], "joint": "back_left_leg_pivot"}
+  }
+}

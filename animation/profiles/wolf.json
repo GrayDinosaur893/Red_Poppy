@@ -1,0 +1,125 @@
+{
+  "id": "wolf",
+  "rig_type": "quadruped",
+  "spec": "validation/entity_specs/wolf.json",
+  "texture": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/wolf/wolf.png",
+  "available_joints": {
+    "head": "head_pivot",
+    "tail": "tail_pivot",
+    "front_right_leg": "front_right_leg_pivot",
+    "front_left_leg": "front_left_leg_pivot",
+    "back_right_leg": "back_right_leg_pivot",
+    "back_left_leg": "back_left_leg_pivot"
+  },
+  "joint_limits": {
+    "head": {
+      "x": [
+        -35,
+        35
+      ],
+      "y": [
+        -30,
+        30
+      ],
+      "z": [
+        -50,
+        50
+      ]
+    },
+    "tail": {
+      "x": [
+        -35,
+        35
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -40,
+        40
+      ]
+    },
+    "front_right_leg": {
+      "x": [
+        -80,
+        60
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "front_left_leg": {
+      "x": [
+        -80,
+        60
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "back_right_leg": {
+      "x": [
+        -80,
+        60
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "back_left_leg": {
+      "x": [
+        -80,
+        60
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    }
+  },
+  "ground_contact_parts": [
+    "leg_fr",
+    "leg_fl",
+    "leg_br",
+    "leg_bl"
+  ],
+  "supported_motions": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "turn",
+    "look_at_target",
+    "head_tilt",
+    "crouch",
+    "sit",
+    "lie_down"
+  ],
+  "motion_params": {
+    "walk_freq": 1.6,
+    "walk_amp": 28.0,
+    "run_freq": 2.6,
+    "run_amp": 45.0,
+    "crouch_drop": 0.1
+  }
+}

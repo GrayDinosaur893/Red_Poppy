@@ -1,0 +1,22 @@
+{
+  "entity": "baby_villager",
+  "version": "1.0.0",
+  "source_model": "net.minecraft.client.model.VillagerModel (baby proportions, vanilla 26.1.1)",
+  "texture_rel": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/villager/villager.png",
+  "atlas_size": [64, 64],
+  "forward_axis": "-Y",
+  "joints": {
+    "head_pivot": {"pivot_px": [0, 0, 12], "parent": "root"},
+    "arms_pivot": {"pivot_px": [0, -2, 10], "parent": "root"},
+    "right_hip": {"pivot_px": [-2, 0, 6], "parent": "root"},
+    "left_hip": {"pivot_px": [2, 0, 6], "parent": "root"}
+  },
+  "parts": {
+    "head": {"size_px": [8, 10, 8], "uv": [0, 0], "center_px": [0, 0, 17], "joint": "head_pivot"},
+    "nose": {"size_px": [2, 4, 2], "uv": [24, 0], "center_px": [0, -5, 14], "joint": "head_pivot"},
+    "body": {"size_px": [8, 6, 6], "uv": [16, 20], "center_px": [0, 0, 9], "joint": "root"},
+    "right_leg": {"size_px": [4, 6, 4], "uv": [0, 22], "center_px": [-2, 0, 3], "joint": "right_hip"},
+    "left_leg": {"size_px": [4, 6, 4], "uv": [0, 22], "center_px": [2, 0, 3], "joint": "left_hip"},
+    "arms_folded": {"size_px": [8, 4, 4], "uv": [40, 38], "center_px": [0, -3.5, 9], "joint": "arms_pivot"}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "entity": "zombie",
+  "version": "1.0.0",
+  "source_model": "net.minecraft.client.model.ZombieModel (Java vanilla 64x64 box-UV)",
+  "texture_rel": "reference/vanilla_26.1.1/assets/minecraft/textures/entity/zombie/zombie.png",
+  "atlas_size": [64, 64],
+  "forward_axis": "-Y",
+  "joints": {
+    "head_pivot": {"pivot_px": [0, 0, 24], "parent": "root"},
+    "right_shoulder": {"pivot_px": [-6, 0, 22], "parent": "root"},
+    "left_shoulder": {"pivot_px": [6, 0, 22], "parent": "root"},
+    "right_hip": {"pivot_px": [-2, 0, 12], "parent": "root"},
+    "left_hip": {"pivot_px": [2, 0, 12], "parent": "root"}
+  },
+  "parts": {
+    "head": {"size_px": [8, 8, 8], "uv": [0, 0], "center_px": [0, 0, 28], "joint": "head_pivot"},
+    "body": {"size_px": [8, 12, 4], "uv": [16, 16], "center_px": [0, 0, 18], "joint": "root"},
+    "right_arm": {"size_px": [4, 12, 4], "uv": [40, 16], "center_px": [-6, 0, 18], "joint": "right_shoulder"},
+    "left_arm": {"size_px": [4, 12, 4], "uv": [40, 16], "center_px": [6, 0, 18], "joint": "left_shoulder"},
+    "right_leg": {"size_px": [4, 12, 4], "uv": [0, 16], "center_px": [-2, 0, 6], "joint": "right_hip"},
+    "left_leg": {"size_px": [4, 12, 4], "uv": [0, 16], "center_px": [2, 0, 6], "joint": "left_hip"}
+  }
+}

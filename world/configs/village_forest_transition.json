@@ -1,0 +1,22 @@
+{
+  "name": "village_forest_transition",
+  "biome": "plains",
+  "seed": 404,
+  "width": 22,
+  "depth": 22,
+  "terrain_profile": "transition",
+  "amplitude": 1.8,
+  "tree_zone_min_x": 1,
+  "lighting": "dusk",
+  "weather": "clear",
+  "paths": [
+    {"from": [-9, -2], "to": [7, -2], "width": 2}
+  ],
+  "structures": [
+    {"name": "edge_house", "pos": [-5, 3], "dims": [5, 5, 4], "snow_cap": false, "yaw": 0}
+  ],
+  "cameras": {
+    "wide": {"center": [0, 0, 2.0], "dist": 20.0, "az_deg": -22, "el_deg": 22, "lens": 28},
+    "elevated": {"center": [0, 0, 2.0], "dist": 22.0, "az_deg": 26, "el_deg": 42, "lens": 28}
+  }
+}

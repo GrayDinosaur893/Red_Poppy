@@ -1,0 +1,295 @@
+{
+  "phase2_independent_status": "PENDING_PHASE2",
+  "elapsed_s": 2.59,
+  "state_machine_blend_ok": true,
+  "blend_mid_r_shoulder_x": -32.34,
+  "blend_end_r_shoulder_x": -72.0,
+  "ground_min_z_blocks": {
+    "iron_golem": {
+      "idle": 0.0,
+      "walk": 0.0,
+      "offer": 0.0
+    },
+    "baby_villager": {
+      "idle": 0.0,
+      "walk": 0.0,
+      "head_tilt": 0.0
+    },
+    "zombie": {
+      "idle": 0.0,
+      "walk": -0.0,
+      "run": -0.0
+    },
+    "fox": {
+      "idle": 0.0,
+      "walk": -0.0,
+      "sit": 0.0
+    }
+  },
+  "compatibility_matrix": {
+    "iron_golem": {
+      "idle": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "walk": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "run": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "jump": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "turn": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "look_at_target": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "head_tilt": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "reach": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "grab": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "release": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "offer": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "wave": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "crouch": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "kneel": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "sit": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "lie_down": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'iron_golem'"
+      }
+    },
+    "baby_villager": {
+      "idle": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "walk": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "run": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "jump": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "turn": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "look_at_target": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "head_tilt": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "reach": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      },
+      "grab": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      },
+      "release": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      },
+      "offer": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "wave": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      },
+      "crouch": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "kneel": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      },
+      "sit": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "lie_down": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'baby_villager'"
+      }
+    },
+    "zombie": {
+      "idle": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "walk": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "run": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "jump": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "turn": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "look_at_target": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "head_tilt": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "reach": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "grab": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "release": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "offer": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "wave": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "crouch": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "kneel": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "sit": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      },
+      "lie_down": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'zombie'"
+      }
+    },
+    "fox": {
+      "idle": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "walk": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "run": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "jump": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "turn": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "look_at_target": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "head_tilt": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "reach": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "grab": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "release": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "offer": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "wave": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "crouch": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "kneel": {
+        "supported": false,
+        "reason": "not declared in profile supported_motions for 'fox'"
+      },
+      "sit": {
+        "supported": true,
+        "reason": "ok"
+      },
+      "lie_down": {
+        "supported": true,
+        "reason": "ok"
+      }
+    }
+  }
+}

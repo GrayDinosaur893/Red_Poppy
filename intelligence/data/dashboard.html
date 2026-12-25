@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red Poppy — Visual Intelligence Dashboard</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0f1115; color:#e5e7eb; }
+  header { padding:20px 28px; border-bottom:1px solid #232732; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:20px; letter-spacing:0.3px; }
+  header span { color:#94a3b8; font-size:13px; }
+  main { max-width:1200px; margin:0 auto; padding:24px 28px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+  .card { background:#161920; border:1px solid #232732; border-radius:10px; padding:16px; }
+  .kpi-num { font-size:28px; font-weight:700; margin-top:4px; }
+  .kpi-lbl { color:#94a3b8; font-size:12px; text-transform:uppercase; letter-spacing:0.6px; }
+  h2 { font-size:15px; margin:24px 0 10px; color:#cbd5e1; }
+  table { width:100%; border-collapse:collapse; background:#161920; border:1px solid #232732; border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #20242e; }
+  th { background:#1b1f28; color:#94a3b8; font-weight:600; }
+  code { background:#222734; padding:2px 6px; border-radius:4px; font-size:12px; color:#93c5fd; }
+  .bar { display:inline-block; width:80px; height:8px; background:#242936; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
+  .bar span { display:block; height:100%; }
+  .pill { padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; background:#262b38; }
+  .pill.completed, .pill.approved, .pill.compatible { background:#143524; color:#4ade80; }
+  .pill.active { background:#132f4c; color:#38bdf8; }
+  .pill.critical, .pill.high, .pill.incompatible { background:#3f181c; color:#f87171; }
+  .pill.medium { background:#3d2c12; color:#fbbf24; }
+  a { color:#38bdf8; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Red Poppy — Visual Intelligence Engine</h1>
+  <span>Offline Dashboard · 100% Recorded SQLite Telemetry</span>
+</header>
+<main>
+  <section class="kpis">
+    <div class="card"><div class="kpi-lbl">Projects (Active / Done)</div><div class="kpi-num">1 <small style="font-size:14px;color:#94a3b8">(1/0)</small></div></div>
+    <div class="card"><div class="kpi-lbl">Evaluated Renders</div><div class="kpi-num">3</div></div>
+    <div class="card"><div class="kpi-lbl">Defects (Open / Resolved)</div><div class="kpi-num">0 <small style="font-size:14px;color:#4ade80">/ 3</small></div></div>
+    <div class="card"><div class="kpi-lbl">Global Knowledge Patterns</div><div class="kpi-num">3</div></div>
+  </section>
+
+  <h2>Latest Visual Comparison Evidence</h2>
+  <div class="card"><img src="evidence/proj_ed76e37745/rnd_0577f1ab0e/iron_golem_front_comparison.png" style="width:100%;border-radius:8px;border:1px solid #2b303a;" alt="Comparison"></div>
+
+  <h2>Quality Metrics (IoU / SSIM / Color)</h2>
+  <table><thead><tr><th>Render</th><th>Asset</th><th>Silhouette IoU</th><th>SSIM</th><th>Color Sim</th><th>Compat</th><th>Evidence</th></tr></thead><tbody>
+        <tr>
+          <td><code>77f1ab0e</code></td>
+          <td>iron_golem</td>
+          <td><div class="bar"><span style="width:100.0%;background:#38bdf8"></span></div> 100.0%</td>
+          <td><div class="bar"><span style="width:100.0%;background:#4ade80"></span></div> 100.0%</td>
+          <td><div class="bar"><span style="width:100.0%;background:#f59e0b"></span></div> 100.0%</td>
+          <td><span class="pill compatible">COMPATIBLE</span></td>
+          <td><a href="evidence/proj_ed76e37745/rnd_0577f1ab0e/iron_golem_front_comparison.png">Diff</a></td>
+        </tr>
+        <tr>
+          <td><code>403a09ca</code></td>
+          <td>iron_golem</td>
+          <td><div class="bar"><span style="width:98.1%;background:#38bdf8"></span></div> 98.1%</td>
+          <td><div class="bar"><span style="width:81.8%;background:#4ade80"></span></div> 81.8%</td>
+          <td><div class="bar"><span style="width:84.5%;background:#f59e0b"></span></div> 84.5%</td>
+          <td><span class="pill compatible">COMPATIBLE</span></td>
+          <td><a href="evidence/proj_ed76e37745/rnd_ad403a09ca/iron_golem_front_comparison.png">Diff</a></td>
+        </tr></tbody></table>
+
+  <h2>Projects & Lifecycle</h2>
+  <table><thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Version</th><th>Created</th></tr></thead><tbody><tr><td><code>proj_ed76e37745</code></td><td>Iron Golem Intelligence Acceptance</td><td><span class='pill active'>ACTIVE</span></td><td>v2</td><td>2026-12-25T16:40:35+00:00</td></tr></tbody></table>
+
+  <h2>Defect Explorer</h2>
+  <table><thead><tr><th>Severity</th><th>Category</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td><span class='pill critical'>Critical</span></td><td><code>geometry.edge_sim</code></td><td>Edge contour mismatch: measured 17.91% vs min 85.00%</td><td>resolved</td></tr>
+<tr><td><span class='pill medium'>Medium</span></td><td><code>texture.color_sim</code></td><td>Color/texture similarity below threshold: measured 84.49% vs min 94.00%</td><td>resolved</td></tr>
+<tr><td><span class='pill high'>High</span></td><td><code>appearance.ssim</code></td><td>Structural similarity (SSIM) below threshold: measured 81.84% vs min 92.00%</td><td>resolved</td></tr></tbody></table>
+
+  <h2>Solution & Experiment Trade-Offs (Pareto)</h2>
+  <table><thead><tr><th>Candidate</th><th>Problem</th><th>Quality Δ</th><th>Time Δ</th><th>VRAM Δ</th><th>Pareto</th></tr></thead><tbody><tr><td><strong>box_uv_vanilla_spec</strong></td><td>Edge contour mismatch: measured 17.91% vs min 85.00%</td><td>+0.45</td><td>+2.0%</td><td>+4 MiB</td><td>YES</td></tr>
+<tr><td><strong>manual_proportion_tweak</strong></td><td>Edge contour mismatch: measured 17.91% vs min 85.00%</td><td>+0.14</td><td>+0.0%</td><td>+0 MiB</td><td>YES</td></tr></tbody></table>
+
+  <h2>Global Reusable Knowledge</h2>
+  <table><thead><tr><th>Pattern Key</th><th>Recommended Solution</th><th>Confidence</th><th>Successes</th></tr></thead><tbody><tr><td><code>geometry.edge_sim::iron_golem</code></td><td>Resolved by switching to exact Java box-UV reconstruction (iter_02_box_uv).</td><td><span class='pill approved'>Tested</span></td><td>1</td></tr>
+<tr><td><code>texture.color_sim::iron_golem</code></td><td>Resolved by switching to exact Java box-UV reconstruction (iter_02_box_uv).</td><td><span class='pill approved'>Tested</span></td><td>1</td></tr>
+<tr><td><code>appearance.ssim::iron_golem</code></td><td>Resolved by switching to exact Java box-UV reconstruction (iter_02_box_uv).</td><td><span class='pill approved'>Tested</span></td><td>1</td></tr></tbody></table>
+</main>
+</body>
+</html>

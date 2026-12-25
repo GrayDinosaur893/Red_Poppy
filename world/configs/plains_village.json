@@ -1,0 +1,23 @@
+{
+  "name": "plains_village",
+  "biome": "plains",
+  "seed": 101,
+  "width": 22,
+  "depth": 22,
+  "terrain_profile": "plains",
+  "amplitude": 1.0,
+  "lighting": "morning",
+  "weather": "clear",
+  "paths": [
+    {"from": [-9, -1], "to": [9, -1], "width": 2},
+    {"from": [0, -8], "to": [0, 8], "width": 2}
+  ],
+  "structures": [
+    {"name": "house_west", "pos": [-5, 4], "dims": [5, 5, 4], "snow_cap": false, "yaw": 0},
+    {"name": "house_east", "pos": [5, 4], "dims": [5, 5, 4], "snow_cap": false, "yaw": 0}
+  ],
+  "cameras": {
+    "wide": {"center": [0, 1, 2.0], "dist": 20.0, "az_deg": -28, "el_deg": 22, "lens": 28},
+    "elevated": {"center": [0, 1, 1.5], "dist": 22.0, "az_deg": 32, "el_deg": 42, "lens": 28}
+  }
+}
