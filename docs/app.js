@@ -1,5 +1,6 @@
-// Lightweight Procedural-Noise Three.js Voxel World for The Little Red Poppy
-// 100% authentic NearestFilter 16x16 pixelated textures + graceful static cover fallback.
+// Authentic Reference-Matched Three.js Voxel World for The Little Red Poppy
+// Iron Golem proportions match validation/entity_specs/iron_golem.json (v1.1.0, 1 px = 1/16 block)
+// All textures are crisp 16x16 NearestFilter procedural pixel noise + graceful WebGL fallback.
 
 const fallbackNote = document.getElementById("fallback-note");
 const canvas = document.getElementById("world-canvas");
@@ -10,7 +11,6 @@ function enableStaticFallback() {
   fallbackNote.style.display = "block";
 }
 
-// Deterministic seeded PRNG for consistent procedural pixel textures
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
@@ -24,27 +24,34 @@ function mulberry32(seed) {
 function makePixelTex(THREE, palette, seed, opts = {}) {
   const size = opts.size || 16;
   const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
+  c.width = size; c.height = size;
   const ctx = c.getContext("2d");
   const rng = mulberry32(seed);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       let col = palette[Math.floor(rng() * palette.length)];
-      if (opts.planks && (y % 4 === 0)) col = opts.seam || "#5d4226";
-      if (opts.bark && (x % 3 === 0) && rng() > 0.35) col = opts.seam || "#3d2a19";
+      if (opts.planks && y % 4 === 0) col = opts.seam || "#5d4226";
+      if (opts.bark && x % 3 === 0 && rng() > 0.35) col = opts.seam || "#3d2a19";
       if (opts.cobble && ((x % 4 === 0 && rng() > 0.4) || (y % 4 === 0 && rng() > 0.4))) col = opts.seam || "#4b4f56";
       ctx.fillStyle = col;
       ctx.fillRect(x, y, 1, 1);
     }
   }
-  if (opts.moss) {
-    ctx.fillStyle = "#4d7c2f";
-    for (let i = 0; i < 28; i++) {
-      const mx = Math.floor(rng() * size);
-      const my = Math.floor(rng() * size);
-      ctx.fillRect(mx, my, 1, 2);
-    }
+  if (opts.ironBands) {
+    // Subtle authentic weathered horizontal iron seams & tiny rust flecks
+    ctx.fillStyle = "#b0a699";
+    ctx.fillRect(0, 5, size, 1);
+    ctx.fillRect(0, 12, size, 1);
+    ctx.fillStyle = "#9c8d7a";
+    for (let i = 0; i < 6; i++) ctx.fillRect(Math.floor(rng() * size), Math.floor(rng() * size), 2, 1);
+  }
+  if (opts.vines) {
+    // Signature Minecraft climbing green vines + tiny yellow blossoms
+    const vinePaths = [[3,0],[3,1],[4,2],[4,3],[3,4],[3,5],[2,6],[3,7],[4,8],[4,9],[3,10],[11,1],[11,2],[12,3],[11,4],[11,5],[10,6],[11,7]];
+    vinePaths.forEach(([vx, vy], i) => {
+      ctx.fillStyle = i % 5 === 0 ? "#c8b836" : (i % 2 === 0 ? "#4f7c2b" : "#3f6522");
+      ctx.fillRect(vx, vy, 2, 2);
+    });
   }
   const tex = new THREE.CanvasTexture(c);
   tex.magFilter = THREE.NearestFilter;
@@ -55,6 +62,40 @@ function makePixelTex(THREE, palette, seed, opts = {}) {
     tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(opts.repeat[0], opts.repeat[1]);
   }
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeGolemFaceTex(THREE) {
+  const c = document.createElement("canvas");
+  c.width = 8; c.height = 10;
+  const ctx = c.getContext("2d");
+  // Base weathered iron
+  const base = ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"];
+  const rng = mulberry32(771);
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 8; x++) {
+      ctx.fillStyle = base[Math.floor(rng() * base.length)];
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  // Iconic heavy brow ridge
+  ctx.fillStyle = "#5c5349";
+  ctx.fillRect(0, 3, 8, 1);
+  // Deep-red glowing eyes (left & right)
+  ctx.fillStyle = "#2b1616";
+  ctx.fillRect(1, 4, 2, 1);
+  ctx.fillRect(5, 4, 2, 1);
+  ctx.fillStyle = "#a31c28";
+  ctx.fillRect(2, 4, 1, 1);
+  ctx.fillRect(5, 4, 1, 1);
+  // Subtle forehead seam
+  ctx.fillStyle = "#9e9386";
+  ctx.fillRect(2, 1, 4, 1);
+  const tex = new THREE.CanvasTexture(c);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -87,26 +128,27 @@ async function initWorld() {
   renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xd9a168);
-  scene.fog = new THREE.FogExp2(0xd59f69, 0.020);
+  scene.background = new THREE.Color(0xdca76f);
+  scene.fog = new THREE.FogExp2(0xd5a16a, 0.019);
 
-  const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 180);
+  // Lower first-person Baby Villager POV matching cover_the_little_red_poppy.png!
+  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 180);
   const camPresets = {
-    hero:       { pos: [2.2, 1.85, 6.2],  look: [-0.4, 2.15, 0.0] },
-    village:    { pos: [6.5, 4.8, 12.5],  look: [0.0, 2.0, -4.0] },
-    characters: { pos: [-3.2, 2.3, 5.2],  look: [-0.6, 2.0, 0.0] },
-    animation:  { pos: [4.2, 2.6, 6.8],   look: [-0.5, 1.9, 0.0] },
-    cinema:     { pos: [-7.5, 6.2, 13.0], look: [1.0, 1.8, -5.0] },
-    lab:        { pos: [1.2, 3.4, 8.8],   look: [-0.4, 2.2, -1.0] },
-    map:        { pos: [0.0, 14.0, 18.0], look: [0.0, 1.0, -6.0] },
-    archive:    { pos: [2.2, 1.85, 6.2],  look: [-0.4, 2.15, 0.0] },
+    hero:       { pos: [2.1, 1.7, 6.9],   look: [-0.35, 2.7, 0.0] },
+    village:    { pos: [6.8, 5.2, 13.0],  look: [0.0, 2.2, -5.0] },
+    characters: { pos: [-2.8, 2.6, 5.8],  look: [-0.7, 2.7, 0.0] },
+    animation:  { pos: [4.0, 2.9, 7.2],   look: [-0.6, 2.5, 0.0] },
+    cinema:     { pos: [-8.0, 6.5, 13.5], look: [1.0, 2.2, -6.0] },
+    lab:        { pos: [1.6, 3.6, 9.2],   look: [-0.5, 2.6, -1.0] },
+    map:        { pos: [0.0, 15.0, 19.0], look: [0.0, 1.0, -7.0] },
+    archive:    { pos: [2.1, 1.7, 6.9],   look: [-0.35, 2.7, 0.0] },
   };
   let targetPos = new THREE.Vector3(...camPresets.hero.pos);
   let targetLook = new THREE.Vector3(...camPresets.hero.look);
   const curLook = targetLook.clone();
   camera.position.copy(targetPos);
 
-  // Authentic crisp NearestFilter procedural pixel textures
+  // Crisp 16x16 NearestFilter pixel textures
   const grassTex = makePixelTex(THREE, ["#4f7f2b", "#5c8f34", "#689d3a", "#457124"], 101, { repeat: [22, 22] });
   const pathTex  = makePixelTex(THREE, ["#8c6b3e", "#9e7c4c", "#ab8956", "#7d5e35"], 202, { repeat: [1, 14] });
   const woodTex  = makePixelTex(THREE, ["#a67c4a", "#966d3e", "#b58b57", "#8c6438"], 303, { planks: true, seam: "#5d4226" });
@@ -114,87 +156,103 @@ async function initWorld() {
   const leafTex  = makePixelTex(THREE, ["#2e5f1e", "#3b7526", "#46892d", "#244d17"], 505);
   const cobbTex  = makePixelTex(THREE, ["#6e7278", "#80858c", "#5d6167", "#8e9299"], 606, { cobble: true, seam: "#45494f" });
   const snowTex  = makePixelTex(THREE, ["#e8edf2", "#f4f7fa", "#dce4ed", "#ffffff"], 707);
-  const ironTex  = makePixelTex(THREE, ["#d2cabd", "#ddd6ca", "#c6beb1", "#e6dfd4"], 808, { moss: true });
+  const ironTex  = makePixelTex(THREE, ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"], 808, { ironBands: true });
+  const ironVineTex = makePixelTex(THREE, ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"], 809, { ironBands: true, vines: true });
+  const faceTex  = makeGolemFaceTex(THREE);
 
-  // Warm sunset lighting + subtle poppy glow
-  scene.add(new THREE.HemisphereLight(0xffe1b5, 0x3b4d2b, 0.98));
-  const sun = new THREE.DirectionalLight(0xffcb88, 1.85);
+  // Golden-hour sunset lighting + poppy accent light
+  scene.add(new THREE.HemisphereLight(0xffe1b5, 0x3b4d2b, 0.96));
+  const sun = new THREE.DirectionalLight(0xffcb88, 1.9);
   sun.position.set(16, 18, -14);
   scene.add(sun);
   const rim = new THREE.DirectionalLight(0xfda4af, 0.45);
   rim.position.set(-10, 6, 12);
   scene.add(rim);
-
-  const poppyLight = new THREE.PointLight(0xff3355, 1.8, 9);
-  poppyLight.position.set(0.75, 2.25, 2.1);
+  const poppyLight = new THREE.PointLight(0xff2955, 2.2, 10);
+  poppyLight.position.set(0.85, 2.55, 2.9);
   scene.add(poppyLight);
 
-  // Textured pixel valley ground & dirt path
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(92, 1, 92), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 }));
+  // Ground valley & dirt crossroads
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(96, 1, 96), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 }));
   ground.position.set(0, -0.5, -18);
   scene.add(ground);
-
   const path = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 48), new THREE.MeshStandardMaterial({ map: pathTex, roughness: 0.96 }));
   path.position.set(0, 0.02, -12);
   scene.add(path);
 
-  // Distant snowy mountain peaks
+  // Terraced snowy mountain peaks (snow only on high summits!)
   const rockMat = new THREE.MeshStandardMaterial({ map: cobbTex, roughness: 0.96 });
   const snowMat = new THREE.MeshStandardMaterial({ map: snowTex, roughness: 0.85 });
   [
-    [-18, -32, 16, 18], [4, -36, 20, 23], [22, -30, 15, 16], [-32, -28, 14, 15]
-  ].forEach(([x, z, w, h]) => {
-    const base = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.72, w * 0.8), rockMat);
-    base.position.set(x, h * 0.36, z);
-    scene.add(base);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, h * 0.35, w * 0.58), snowMat);
-    cap.position.set(x, h * 0.82, z);
+    [-19, -34, 16, 14, 18], [5, -38, 22, 18, 24], [24, -32, 15, 13, 17], [-34, -30, 14, 12, 16]
+  ].forEach(([x, z, w, d, h]) => {
+    const t1 = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.48, d), rockMat);
+    t1.position.set(x, h * 0.24, z);
+    scene.add(t1);
+    const t2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, h * 0.34, d * 0.72), rockMat);
+    t2.position.set(x, h * 0.62, z);
+    scene.add(t2);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, h * 0.28, d * 0.48), snowMat);
+    cap.position.set(x, h * 0.88, z);
     scene.add(cap);
   });
 
-  // Pixel-textured village houses
+  // Authentic Minecraft village houses (oak log corner posts, stepped cobblestone gable roof, warm windows!)
   const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.9 });
-  const roofMat = new THREE.MeshStandardMaterial({ map: cobbTex, roughness: 0.95 });
-  const winMat = new THREE.MeshBasicMaterial({ color: 0xffd27a });
-  function addHouse(x, z) {
+  const barkMat = new THREE.MeshStandardMaterial({ map: barkTex, roughness: 0.95 });
+  const cobMat  = new THREE.MeshStandardMaterial({ map: cobbTex, roughness: 0.95 });
+  const winMat  = new THREE.MeshBasicMaterial({ color: 0xffd27a });
+  function addHouse(x, z, rotY = 0) {
     const g = new THREE.Group();
-    const walls = new THREE.Mesh(new THREE.BoxGeometry(4, 3.2, 4), woodMat);
-    walls.position.y = 1.6;
-    g.add(walls);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.4, 4.6), roofMat);
-    roof.position.y = 3.8;
-    g.add(roof);
-    const win = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.1), winMat);
-    win.position.set(0.9, 1.7, 2.02);
-    g.add(win);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.8, 4.2), cobMat);
+    base.position.y = 0.4; g.add(base);
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.6, 4.0), woodMat);
+    walls.position.y = 2.1; g.add(walls);
+    // Corner oak log pillars
+    [[-1.95,-1.95],[1.95,-1.95],[-1.95,1.95],[1.95,1.95]].forEach(([px,pz]) => {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.5, 3.4, 0.5), barkMat);
+      p.position.set(px, 1.7, pz); g.add(p);
+    });
+    // Stepped gable cobblestone roof
+    for (let step = 0; step < 3; step++) {
+      const rw = 4.9 - step * 1.2;
+      const r = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.65, 4.8), cobMat);
+      r.position.y = 3.6 + step * 0.62; g.add(r);
+    }
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.85, 0.14), barkMat);
+    door.position.set(0, 0.95, 2.02); g.add(door);
+    const w1 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.12), winMat);
+    w1.position.set(-1.1, 2.05, 2.02); g.add(w1);
+    const w2 = w1.clone(); w2.position.x = 1.1; g.add(w2);
     g.position.set(x, 0, z);
+    g.rotation.y = rotY;
     scene.add(g);
   }
-  addHouse(-8.5, -9);
-  addHouse(8.0, -11);
-  addHouse(-5.5, -18);
-  addHouse(6.2, -19);
+  addHouse(-9.2, -9.5, 0.18);
+  addHouse(8.4, -11.5, -0.22);
+  addHouse(-5.8, -19.5, 0.08);
+  addHouse(6.6, -20.0, -0.14);
 
-  // Instanced oak trees with pixel bark & leaf noise
+  // Layered authentic Minecraft oak trees
   const treeCoords = [
-    [-14, -4], [-11, 2], [11, -2], [14, -7], [-16, -15], [15, -16], [10, -24], [-11, -25]
+    [-14, -4], [-11.5, 3], [11.5, -2.5], [14.5, -7.5], [-16, -15], [15.5, -16], [10.5, -25], [-11.5, -25]
   ];
-  const trunkGeo = new THREE.BoxGeometry(0.85, 3.4, 0.85);
-  const leafGeo = new THREE.BoxGeometry(3.2, 2.4, 3.2);
-  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ map: barkTex, roughness: 0.95 }), treeCoords.length);
-  const leaves = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ map: leafTex, roughness: 0.92 }), treeCoords.length);
+  const trunkGeo = new THREE.BoxGeometry(0.9, 3.6, 0.9);
+  const leafLowGeo = new THREE.BoxGeometry(4.0, 1.6, 4.0);
+  const leafTopGeo = new THREE.BoxGeometry(2.4, 1.2, 2.4);
+  const trunks = new THREE.InstancedMesh(trunkGeo, barkMat, treeCoords.length);
+  const leafMat = new THREE.MeshStandardMaterial({ map: leafTex, roughness: 0.92 });
+  const leafLow = new THREE.InstancedMesh(leafLowGeo, leafMat, treeCoords.length);
+  const leafTop = new THREE.InstancedMesh(leafTopGeo, leafMat, treeCoords.length);
   const dummy = new THREE.Object3D();
   treeCoords.forEach(([x, z], i) => {
-    dummy.position.set(x, 1.7, z);
-    dummy.updateMatrix();
-    trunks.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, 4.2, z);
-    dummy.updateMatrix();
-    leaves.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 1.8, z); dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 3.9, z); dummy.updateMatrix(); leafLow.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(x, 5.2, z); dummy.updateMatrix(); leafTop.setMatrixAt(i, dummy.matrix);
   });
-  scene.add(trunks, leaves);
+  scene.add(trunks, leafLow, leafTop);
 
-  // Drifting blocky sunset clouds (low poly)
+  // Drifting blocky sunset clouds & golden pollen particles
   const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffe8cc, transparent: true, opacity: 0.72 });
   const clouds = [];
   for (let i = 0; i < 6; i++) {
@@ -203,9 +261,7 @@ async function initWorld() {
     scene.add(cl);
     clouds.push(cl);
   }
-
-  // Subtle floating golden embers / poppy pollen
-  const pCount = 36;
+  const pCount = 40;
   const pGeo = new THREE.BufferGeometry();
   const pPos = new Float32Array(pCount * 3);
   const prng = mulberry32(999);
@@ -218,52 +274,71 @@ async function initWorld() {
   const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffd280, size: 0.12, transparent: true, opacity: 0.75 }));
   scene.add(particles);
 
-  // Hero Iron Golem with procedural mossy iron pixel texture offering ONE bright red poppy
+  // === EXACT IRON GOLEM v1.1.0 (from validation/entity_specs/iron_golem.json, 1px = 0.0625 * S) ===
+  const S = 1.9 / 16.0; // scaled cleanly for heroic Baby Villager POV
   const golem = new THREE.Group();
-  const ironMat = new THREE.MeshStandardMaterial({ map: ironTex, roughness: 0.85 });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
+  const ironMat = new THREE.MeshStandardMaterial({ map: ironTex, roughness: 0.86 });
+  const ironVineMat = new THREE.MeshStandardMaterial({ map: ironVineTex, roughness: 0.86 });
+  const headMats = [ironMat, ironMat, ironMat, ironMat, new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.82 }), ironMat];
 
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.5, 0.6), ironMat);
-  legL.position.set(-0.52, 0.75, 0);
-  const legR = legL.clone(); legR.position.x = 0.52;
-  const waist = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.6, 0.75), ironMat);
-  waist.position.set(0, 1.8, 0);
-  const chest = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.35, 1.2), ironMat);
-  chest.position.set(0, 2.75, 0);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.95), ironMat);
-  head.position.set(0, 4.0, 0.15);
-  const nose = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.48, 0.28), ironMat);
-  nose.position.set(0, 3.72, 0.7);
-  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.05), eyeMat);
-  eyeL.position.set(-0.24, 3.98, 0.63);
-  const eyeR = eyeL.clone(); eyeR.position.x = 0.24;
+  // Legs: 6 x 16 x 5 at pivot [±4.5, 16, 0]
+  const legGeo = new THREE.BoxGeometry(6 * S, 16 * S, 5 * S);
+  const legR = new THREE.Mesh(legGeo, ironVineMat); legR.position.set(-4.5 * S, 8 * S, 0);
+  const legL = new THREE.Mesh(legGeo, ironMat);     legL.position.set( 4.5 * S, 8 * S, 0);
 
-  const armR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.45, 0.6), ironMat);
-  armR.position.set(-1.35, 2.1, 0.0);
+  // Narrow waist: 9 x 6 x 5 at center_px [0, 18.5, 0]
+  const waist = new THREE.Mesh(new THREE.BoxGeometry(9 * S, 6 * S, 5 * S), ironVineMat);
+  waist.position.set(0, 18.5 * S, 0);
 
+  // Broad chest: 18 x 11 x 12 at center_px [0, 27, 0]
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(18 * S, 11 * S, 12 * S), ironVineMat);
+  chest.position.set(0, 27 * S, 0);
+
+  // Head pivot at [0, 33, 2], head 8 x 10 x 8, nose 2 x 4 x 2
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 33 * S, 2 * S);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(8 * S, 10 * S, 8 * S), headMats);
+  head.position.set(0, 5 * S, 0);
+  const nose = new THREE.Mesh(new THREE.BoxGeometry(2 * S, 4 * S, 2 * S), ironMat);
+  nose.position.set(0, 2 * S, 5 * S);
+  headPivot.add(head, nose);
+  headPivot.rotation.x = 0.14; // gentle downward gaze toward Baby Villager!
+
+  // Right arm (resting): 4 x 30 x 6 at shoulder [-11, 31, 0]
+  const armR = new THREE.Mesh(new THREE.BoxGeometry(4 * S, 30 * S, 6 * S), ironMat);
+  armR.position.set(-11 * S, 18 * S, 0);
+
+  // Left arm (OFFERING at -72° forward!): shoulder pivot [11, 31, 0]
   const offerPivot = new THREE.Group();
-  offerPivot.position.set(1.35, 3.15, 0.0);
-  offerPivot.rotation.x = -1.18;
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.35, 0.6), ironMat);
-  armL.position.set(0, -1.05, 0);
+  offerPivot.position.set(11 * S, 31 * S, 0);
+  offerPivot.rotation.x = -1.256; // exact -72° forward offering angle!
+  const armL = new THREE.Mesh(new THREE.BoxGeometry(4 * S, 30 * S, 6 * S), ironVineMat);
+  armL.position.set(0, -13 * S, 0);
   offerPivot.add(armL);
 
+  // Single bright red poppy resting upright in the Iron Golem's open hand!
   const poppyGroup = new THREE.Group();
-  poppyGroup.position.set(0, -2.2, 0.4);
-  poppyGroup.rotation.x = 1.18;
-  const stem = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 0.08), new THREE.MeshStandardMaterial({ color: 0x2f6f26 }));
-  stem.position.y = 0.26;
-  const flower = new THREE.Mesh(
-    new THREE.BoxGeometry(0.4, 0.3, 0.4),
-    new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.85 })
-  );
-  flower.position.y = 0.6;
-  poppyGroup.add(stem, flower);
+  poppyGroup.position.set(0, -27 * S, 3.2 * S);
+  poppyGroup.rotation.x = 1.256;
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x2f6f26, roughness: 0.85 });
+  const stem = new THREE.Mesh(new THREE.BoxGeometry(1.1 * S, 6.5 * S, 1.1 * S), stemMat);
+  stem.position.y = 3.25 * S;
+  const leafA = new THREE.Mesh(new THREE.BoxGeometry(2.8 * S, 1.0 * S, 1.0 * S), stemMat);
+  leafA.position.set(-1.6 * S, 2.4 * S, 0);
+  const leafB = leafA.clone(); leafB.position.set(1.6 * S, 3.4 * S, 0);
+  const petalMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 0.9 });
+  const pCross1 = new THREE.Mesh(new THREE.BoxGeometry(5.2 * S, 3.4 * S, 1.4 * S), petalMat);
+  pCross1.position.y = 7.4 * S;
+  const pCross2 = new THREE.Mesh(new THREE.BoxGeometry(1.4 * S, 3.4 * S, 5.2 * S), petalMat);
+  pCross2.position.y = 7.4 * S;
+  const core = new THREE.Mesh(new THREE.BoxGeometry(1.8 * S, 1.4 * S, 1.8 * S), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+  core.position.y = 7.8 * S;
+  poppyGroup.add(stem, leafA, leafB, pCross1, pCross2, core);
   offerPivot.add(poppyGroup);
 
-  golem.add(legL, legR, waist, chest, head, nose, eyeL, eyeR, armR, offerPivot);
-  golem.position.set(-0.65, 0, 0.0);
-  golem.rotation.y = 0.18;
+  golem.add(legR, legL, waist, chest, headPivot, armR, offerPivot);
+  golem.position.set(-0.85, 0, 0.0);
+  golem.rotation.y = 0.22;
   scene.add(golem);
 
   function focusCam(key) {
@@ -302,8 +377,8 @@ async function initWorld() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
     golem.position.y = Math.sin(t * 1.1) * 0.03;
-    offerPivot.rotation.x = -1.18 + Math.sin(t * 1.3) * 0.04;
-    poppyLight.intensity = 1.65 + Math.sin(t * 2.2) * 0.25;
+    offerPivot.rotation.x = -1.256 + Math.sin(t * 1.2) * 0.035;
+    poppyLight.intensity = 1.9 + Math.sin(t * 2.2) * 0.25;
     clouds.forEach((cl, i) => {
       cl.position.x += 0.008 + i * 0.001;
       if (cl.position.x > 34) cl.position.x = -34;
