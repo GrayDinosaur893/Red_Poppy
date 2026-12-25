@@ -16,16 +16,82 @@
 
   <header class="topbar">
     <a class="brand" href="#top"><span class="brand-dot"></span> The Little Red Poppy</a>
-    <nav class="nav-links" aria-label="World locations">
-      <button class="nav-btn" data-target="village">Village</button>
-      <button class="nav-btn" data-target="characters">Workshop</button>
-      <button class="nav-btn" data-target="animation">Animation</button>
-      <button class="nav-btn" data-target="cinema">Studio</button>
-      <button class="nav-btn" data-target="lab">Redstone Lab</button>
-      <button class="nav-btn" data-target="map">World Map</button>
-      <button class="nav-btn" data-target="archive">Archive</button>
-    </nav>
+    <div class="mode-bar">
+      <button class="mode-toggle" id="reset-cam-btn" title="Reset camera view">Reset View</button>
+      <button class="mode-toggle" id="creator-toggle" aria-expanded="false" aria-controls="creator-panel">Creator Mode</button>
+    </div>
   </header>
+
+  <aside class="creator-panel" id="creator-panel" aria-label="Creator Mode Scene Inspector">
+    <div class="cp-title">Creator Mode · Live Scene</div>
+    <div class="cp-group">
+      <div class="cp-label"><span>Selected Object</span><span id="cp-sel-name">hero</span></div>
+      <select class="cp-select" id="cp-object-select" aria-label="Select scene object">
+        <option value="hero">Hero Scene Plane</option>
+        <option value="poppy_halo">Red Poppy Glow Halo</option>
+        <option value="fg_poppy_l">Foreground Poppy (Left)</option>
+        <option value="fg_poppy_r">Foreground Poppy (Right)</option>
+      </select>
+      <div class="cp-label"><span>Pos X</span><span id="val-px">0.0</span></div>
+      <input class="cp-range" id="ctrl-px" type="range" min="-6" max="6" step="0.1" value="0" />
+      <div class="cp-label"><span>Pos Y</span><span id="val-py">0.0</span></div>
+      <input class="cp-range" id="ctrl-py" type="range" min="-4" max="4" step="0.1" value="0" />
+      <div class="cp-label"><span>Scale</span><span id="val-sc">1.0</span></div>
+      <input class="cp-range" id="ctrl-sc" type="range" min="0.4" max="2.0" step="0.05" value="1" />
+    </div>
+
+    <div class="cp-group">
+      <div class="cp-label"><span>Swap Hero Asset</span></div>
+      <select class="cp-select" id="cp-asset-swap" aria-label="Swap hero image asset">
+        <option value="hero_iron_golem_scene">Cover — Iron Golem &amp; Poppy</option>
+        <option value="world_environments_sheet">World Environments Sheet</option>
+        <option value="golem_boxuv_sheet">Iron Golem Box-UV Sheet</option>
+        <option value="animation_sheet">Animation Framework Sheet</option>
+      </select>
+    </div>
+
+    <div class="cp-group">
+      <div class="cp-label"><span>Time of Day</span><span id="val-tod">Golden</span></div>
+      <input class="cp-range" id="ctrl-tod" type="range" min="0" max="1" step="0.01" value="0.32" />
+      <div class="cp-chips">
+        <button class="cp-chip" data-preset="golden">Golden</button>
+        <button class="cp-chip" data-preset="morning">Morning</button>
+        <button class="cp-chip" data-preset="dusk">Dusk</button>
+        <button class="cp-chip" data-preset="night">Poppy Night</button>
+      </div>
+    </div>
+
+    <div class="cp-group">
+      <div class="cp-label"><span>Fog Density</span><span id="val-fog">0.015</span></div>
+      <input class="cp-range" id="ctrl-fog" type="range" min="0" max="0.06" step="0.002" value="0.015" />
+      <div class="cp-label"><span>Poppy Glow</span><span id="val-glow">0.78</span></div>
+      <input class="cp-range" id="ctrl-glow" type="range" min="0" max="1.6" step="0.05" value="0.78" />
+      <div class="cp-label"><span>Cloud Speed</span><span id="val-cloud">1.0</span></div>
+      <input class="cp-range" id="ctrl-cloud" type="range" min="0" max="4" step="0.2" value="1" />
+      <label class="cp-label" style="cursor:pointer;"><span>Golden Pollen Particles</span><input id="ctrl-pollen" type="checkbox" checked /></label>
+    </div>
+
+    <div class="cp-actions">
+      <button class="cp-chip" id="btn-save">Save Local</button>
+      <button class="cp-chip" id="btn-restore">Restore Saved</button>
+      <button class="cp-chip" id="btn-reset-obj">Reset Object</button>
+      <button class="cp-chip" id="btn-reset-all">Reset All</button>
+    </div>
+    <div class="cp-status" id="cp-status"></div>
+  </aside>
+
+  <div class="drag-hint">Drag to Explore · Scroll to Zoom · Click Poppy or Hero</div>
+
+  <nav class="hotbar" aria-label="World locations hotbar">
+    <button class="hot-slot active" data-target="top" data-cam="hero">1 Hero</button>
+    <button class="hot-slot" data-target="village" data-cam="village">2 Village</button>
+    <button class="hot-slot" data-target="characters" data-cam="characters">3 Workshop</button>
+    <button class="hot-slot" data-target="animation" data-cam="animation">4 Animation</button>
+    <button class="hot-slot" data-target="cinema" data-cam="cinema">5 Studio</button>
+    <button class="hot-slot" data-target="lab" data-cam="lab">6 Lab</button>
+    <button class="hot-slot" data-target="map" data-cam="map">7 Map</button>
+    <button class="hot-slot" data-target="archive" data-cam="archive">8 Archive</button>
+  </nav>
 
   <main id="top">
     <section class="hero">

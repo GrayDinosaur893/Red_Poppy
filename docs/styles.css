@@ -230,7 +230,7 @@ footer {
 
 .fallback-badge {
   position: fixed;
-  bottom: 14px;
+  bottom: 72px;
   right: 14px;
   z-index: 12;
   font-size: 11px;
@@ -242,10 +242,149 @@ footer {
   display: none;
 }
 
+/* === MINECRAFT-INSPIRED BOTTOM HOTBAR NAVIGATION (All 8 Hubs) === */
+.hotbar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(12, 14, 18, 0.82);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+}
+.hot-slot {
+  appearance: none;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 7px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.hot-slot:hover { background: rgba(255,255,255,0.09); color: #fff; }
+.hot-slot.active {
+  background: var(--poppy-soft);
+  border-color: var(--poppy);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(225,29,72,0.35);
+}
+
+/* === EXPERIENCE / CREATOR MODE PILL & CONTEXTUAL INSPECTOR === */
+.mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-toggle {
+  appearance: none;
+  background: rgba(20,23,30,0.78);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #f3f4f6;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.16s ease;
+}
+.mode-toggle:hover { border-color: var(--poppy); }
+.mode-toggle.active {
+  background: var(--poppy);
+  border-color: #fb7185;
+  box-shadow: 0 0 18px rgba(225,29,72,0.45);
+}
+
+.creator-panel {
+  position: fixed;
+  top: 62px;
+  right: 16px;
+  width: 280px;
+  max-height: calc(100vh - 148px);
+  overflow-y: auto;
+  z-index: 19;
+  background: rgba(14, 17, 23, 0.90);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-top: 2px solid var(--poppy);
+  border-radius: 8px;
+  padding: 14px 16px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 54px rgba(0,0,0,0.58);
+  display: none;
+}
+.creator-panel.open { display: block; }
+.cp-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: #fda4af; margin: 0 0 10px; font-weight: 700; }
+.cp-group { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.cp-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.cp-label { display: flex; justify-content: space-between; font-size: 11.5px; color: #cbd5e1; margin-bottom: 4px; }
+.cp-label span:last-child { color: #94a3b8; font-family: ui-monospace, monospace; }
+.cp-range { width: 100%; accent-color: var(--poppy); cursor: pointer; margin-bottom: 6px; }
+.cp-select {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  color: #f3f4f6;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.cp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.cp-chip {
+  appearance: none;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: #e5e7eb;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cp-chip:hover { border-color: var(--poppy); color: #fff; }
+.cp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.cp-status { font-size: 11px; color: #86efac; margin-top: 6px; min-height: 14px; }
+.drag-hint {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243,244,246,0.68);
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
 @media (max-width: 720px) {
-  .topbar { padding: 12px 14px; }
+  .topbar { padding: 10px 14px; }
   .nav-links { display: none; }
-  .hero { padding: 24px 20px 44px; }
+  .hero { padding: 24px 20px 92px; }
+  .creator-panel {
+    top: auto;
+    bottom: 68px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 46vh;
+  }
+  .drag-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
