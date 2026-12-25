@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Little Red Poppy — A World. A Story. An Engine.</title>
+  <meta name="description" content="A Minecraft-inspired cinematic storytelling, voxel rendering and visual intelligence project." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="world-stage" aria-hidden="true">
+    <canvas id="world-canvas"></canvas>
+  </div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+  <div id="fallback-note" class="fallback-badge">Static Cover Mode (WebGL unavailable or reduced motion)</div>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-dot"></span> The Little Red Poppy</a>
+    <nav class="nav-links" aria-label="World locations">
+      <button class="nav-btn" data-target="village">Village</button>
+      <button class="nav-btn" data-target="characters">Workshop</button>
+      <button class="nav-btn" data-target="animation">Animation</button>
+      <button class="nav-btn" data-target="cinema">Studio</button>
+      <button class="nav-btn" data-target="lab">Redstone Lab</button>
+      <button class="nav-btn" data-target="map">World Map</button>
+      <button class="nav-btn" data-target="archive">Archive</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-kicker">Minecraft-Inspired Voxel Filmmaking &amp; Visual Intelligence</div>
+      <h1>THE LITTLE<br />RED POPPY</h1>
+      <div class="hero-sub">A World. A Story. An Engine.</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="enter-world">Enter World</button>
+        <a class="btn" href="https://github.com/GrayDinosaur893/Red_Poppy" target="_blank" rel="noreferrer">View Repository</a>
+      </div>
+    </section>
+
+    <div class="world-sections">
+      <section class="hub-card" id="village" data-cam="village">
+        <div class="hub-head">
+          <h2>Village — Project Overview</h2>
+          <span class="hub-tag">Location 01 · Story Identity</span>
+        </div>
+        <p>A peaceful slice-of-life voxel story told from a <strong>Baby Villager's</strong> perspective: living with Grandma (baking warm bread), Grandpa, Mother, and Father between green plains and snowy mountain peaks; befriending a wolf with a bone and a shy fox with sweet berries; fleeing a zombie at dusk; and discovering the village Iron Golem (<em>"Clank"</em>) offering a single red poppy.</p>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">Blender 5.3.1</div><div class="stat-lbl">EEVEE Renderer</div></div>
+          <div class="stat-box"><div class="stat-val">RTX 4050 6GB</div><div class="stat-lbl">Hardware Target</div></div>
+          <div class="stat-box"><div class="stat-val">~0.65 s/fr</div><div class="stat-lbl">960×540 Preview Speed</div></div>
+          <div class="stat-box"><div class="stat-val">9 Scenes</div><div class="stat-lbl">Storyboard Canon</div></div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <img class="shot-img" src="assets/showcase_village_family.png" alt="Village crossroads with Grandma holding bread, Grandpa, Mother, Father, Baby Villager, Cleric, Librarian, and Blacksmith" loading="lazy" />
+            <div class="caption">Morning at Home (`S001_SH001`): Full village family &amp; professions on authentic dirt crossroads.</div>
+          </div>
+          <div>
+            <img class="shot-img" src="assets/showcase_fox_berries.png" alt="Baby Villager crouching and offering sweet berries to a fox" loading="lazy" />
+            <div class="caption">Meeting Wildlife (`S004_SH003`): Baby crouches with vanilla sweet berries; shy fox approaches and sits.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-card" id="characters" data-cam="characters">
+        <div class="hub-head">
+          <h2>Character Workshop</h2>
+          <span class="hub-tag">Location 02 · Box-UV &amp; Rigging</span>
+        </div>
+        <p>Built on <code>validation/mc_box_uv.py</code> with exact Java <code>EntityModel</code> box-UV atlas coordinates, built-in joint pivots, and <code>-Y</code> forward convention (<code>+90°</code> faces <code>+X</code>, <code>-90°</code> faces <code>-X</code>). Active specs: <code>iron_golem.json</code> (v1.1.0), <code>baby_villager.json</code>, <code>adult_villager.json</code>, <code>zombie.json</code>, <code>fox.json</code>, and <code>wolf.json</code>.</p>
+        <img class="shot-img" src="assets/showcase_golem_boxuv.png" alt="Iron Golem box-UV four-angle comparison sheet" loading="lazy" />
+        <div class="caption">Iron Golem box-UV reconstruction vs source-derived views (<code>iter_02_box_uv</code>). Independent in-game screenshots remain <span class="pill pending">PENDING_PHASE2</span>.</div>
+      </section>
+
+      <section class="hub-card" id="animation" data-cam="animation">
+        <div class="hub-head">
+          <h2>Animation Academy</h2>
+          <span class="hub-tag">Location 03 · Universal Framework</span>
+        </div>
+        <p>Character-independent animation system (<code>animation/</code>) with deterministic interpolation, capability-checked rig adapters, and 16+ reusable motion primitives (<code>idle</code>, <code>walk</code>, <code>run</code>, <code>jump</code>, <code>turn</code>, <code>head_tilt</code>, <code>offer</code>, <code>crouch</code>, <code>sit</code>, <code>lie_down</code>, quadruped gaits). Unsupported motions are reported rather than forced.</p>
+        <img class="shot-img" src="assets/showcase_animation.png" alt="Universal animation framework contact sheet" loading="lazy" />
+        <div class="caption">Cross-rig pose validation across <code>iron_golem</code>, <code>baby_villager</code>, <code>zombie</code>, and <code>fox</code>.</div>
+      </section>
+
+      <section class="hub-card" id="cinema" data-cam="cinema">
+        <div class="hub-head">
+          <h2>Cinematic Studio</h2>
+          <span class="hub-tag">Location 04 · Camera &amp; Worlds</span>
+        </div>
+        <p>Reusable camera rig (<code>camera_system/</code>), BSL-matched EEVEE shaders with bounded volumetric haze (<code>RP_HazeBox</code>), crisp <code>Closest</code> texture filtering, automatic <code>keep_clear</code> actor corridors so rocks/trees never overlap characters, and close-up-only depth of field (no motion blur).</p>
+        <div class="grid-2">
+          <div>
+            <img class="shot-img" src="assets/showcase_camera.png" alt="Eight-shot cinematic camera showcase" loading="lazy" />
+            <div class="caption">8-shot camera showcase: establishing, crane reveal, dolly, orbit, tracking, DoF close-up, and ECU night poppy.</div>
+          </div>
+          <div>
+            <img class="shot-img" src="assets/showcase_world.png" alt="Four world environments sheet" loading="lazy" />
+            <div class="caption">Modular biome environments: plains village, mountain village, forest river, and transition zone.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-card" id="lab" data-cam="lab">
+        <div class="hub-head">
+          <h2>Redstone Laboratory — Visual Intelligence Engine</h2>
+          <span class="hub-tag">Location 05 · Self-Improving QA</span>
+        </div>
+        <p>Lightweight monitoring and retrospective system under <code>intelligence/</code>: SQLite memory, append-only <code>events.jsonl</code>, reference compatibility guard, diff heatmaps, deterministic root-cause hypotheses (marked <code>is_proven=False</code> until tested), live <code>psutil</code> + <code>nvidia-smi</code> telemetry, Pareto trade-off ranking, and offline HTML dashboard.</p>
+        <div class="grid-2">
+          <div>
+            <img class="shot-img" src="assets/showcase_intel_iter01.png" alt="Iron Golem iteration 1 comparison heatmap showing 3 defects" loading="lazy" />
+            <div class="caption"><code>iter_01_procedural</code>: 3 confirmed defects (<code>edge_sim</code> 17.91%, <code>color_sim</code> 84.49%, <code>SSIM</code> 81.84%).</div>
+          </div>
+          <div>
+            <img class="shot-img" src="assets/showcase_intel_iter02.png" alt="Iron Golem iteration 2 box-UV comparison with zero defects" loading="lazy" />
+            <div class="caption"><code>iter_02_box_uv</code>: 0 defects, full history retained, reopened as <code>v2</code> preserving 17 events.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-card" id="map" data-cam="map">
+        <div class="hub-head">
+          <h2>World Map — Architecture &amp; Repository</h2>
+          <span class="hub-tag">Location 06 · Source Layout</span>
+        </div>
+        <pre class="tree">red-poppy/
+├── animation/        # Universal core, rig adapter, motions, capability profiles
+├── audio/            # Decoupled narration script (narration_script.txt)
+├── camera_system/    # Camera rig, timeline, BSL-matched effects
+├── docs/             # GitHub Pages Three.js website &amp; curated assets
+├── engine/           # Blender EEVEE config, shaders, lighting, anim helpers
+├── intelligence/     # SQLite DB, evaluator, defects, diagnostics, perf, dashboard
+├── production/       # Storyboard, shot configs, strip renderer, QC strips
+├── reference/        # Reference guides (Mojang PNGs kept local &amp; gitignored)
+├── validation/       # Exact box-UV builder, entity specs, metrics, rig tests
+└── world/            # Biomes, terrain, structures, nature, keep_clear composer</pre>
+      </section>
+
+      <section class="hub-card" id="archive" data-cam="archive">
+        <div class="hub-head">
+          <h2>Archive / Timeline</h2>
+          <span class="hub-tag">Location 07 · Verified Milestones</span>
+        </div>
+        <p><span class="pill done">v0.5.0</span> Three.js GitHub Pages website, 1280×640 social preview, Visual Intelligence Engine + Iron Golem end-to-end acceptance test.</p>
+        <p><span class="pill done">v0.4.0</span> Automatic <code>keep_clear</code> path corridor, full village family &amp; professions, wolf+bone and fox crouch+sweet berries scenes.</p>
+        <p><span class="pill done">v0.3.0</span> Universal Animation, World/Environment (plus <code>world_16chunk.py</code>), Camera, and strip rendering frameworks.</p>
+        <p><span class="pill pending">PENDING_PHASE2</span> Independent vanilla Minecraft in-game screenshot validation for Iron Golem.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    The Little Red Poppy · Built by <strong>GrayDinosaur893</strong> · Original project code &amp; artwork; Minecraft is a trademark of Mojang AB.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
