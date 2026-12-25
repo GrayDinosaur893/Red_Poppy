@@ -1,0 +1,18 @@
+{
+  "asset_id": "iron_golem",
+  "phase2_status": "BLOCKED",
+  "reason": "Missing real independent vanilla Minecraft 26.1.1 screenshot(s): ['front.png', 'side.png', 'three_quarter.png']",
+  "drop_location": "E:\\story-engine-workspace\\red-poppy\\validation\\independent_refs\\iron_golem",
+  "required_files": [
+    "front.png",
+    "side.png",
+    "three_quarter.png"
+  ],
+  "capture_instructions": [
+    "Launch clean vanilla Minecraft 26.1.1 (daylight, default textures, NO shaders/resource packs).",
+    "Spawn an Iron Golem on flat grass/stone.",
+    "Press F1 to hide HUD, then press F2 for eye-level front.png, side.png, and three_quarter.png.",
+    "Copy the 3 PNGs into E:\\story-engine-workspace\\red-poppy\\validation\\independent_refs\\iron_golem and re-run: python validation/phase2_runner.py --asset iron_golem"
+  ],
+  "results": {}
+}

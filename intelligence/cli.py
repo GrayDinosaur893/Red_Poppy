@@ -116,6 +116,7 @@ def main():
     sub.add_parser("init")
     sub.add_parser("eval-golem")
     sub.add_parser("dashboard")
+    sub.add_parser("phase2")
     args = ap.parse_args()
 
     if args.cmd == "init":
@@ -125,6 +126,10 @@ def main():
         cmd_eval_golem()
     elif args.cmd == "dashboard":
         print("Dashboard:", build_dashboard())
+    elif args.cmd == "phase2":
+        from validation.phase2_runner import run_phase2
+        rep = run_phase2("iron_golem")
+        print(json.dumps(rep, indent=2))
 
 
 if __name__ == "__main__":
