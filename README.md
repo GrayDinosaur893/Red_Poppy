@@ -80,18 +80,18 @@ Only currently implemented systems are drawn as solid boxes; planned extensions 
 
 ```mermaid
 flowchart TD
-    REF["Reference Registry\n(reference/, intelligence/reference_registry/)"]
-    WORLD["World & Environment Framework\n(world/: terrain, biomes, structures, nature, keep_clear)"]
-    RIGS["Character Specs & Box-UV Rigs\n(validation/mc_box_uv.py, entity_specs/)"]
-    ANIM["Universal Animation Framework\n(animation/: core, adapter, motions, profiles)"]
-    CAM["Cinematic Camera System\n(camera_system/: rig, timeline, effects)"]
-    RENDER["Blender 5.3.1 EEVEE Renderer\n(engine/ + production/render_strip.py)"]
-    EVAL["Visual Evaluation & Diff Heatmaps\n(validation/metrics.py + intelligence/evaluation/)"]
-    PERF["Performance Monitor\n(psutil + nvidia-smi)"]
-    DIAG["Defects, Diagnostics & Experiments\n(defects/, diagnostics/, solutions/, experiments/)"]
-    MEM["SQLite Memory & Append-Only Events\n(intelligence/data/intelligence.db, events.jsonl)"]
-    DASH["Offline HTML Dashboard & Reports\n(intelligence/dashboard/, reporting/)"]
-    PLAN["Planned: Independent In-Game Screenshot\nValidation (PENDING_PHASE2) & LPIPS"]
+    REF["Reference Registry - reference/ and intelligence/reference_registry/"]
+    WORLD["World and Environment Framework - world/"]
+    RIGS["Character Specs and Box-UV Rigs - validation/mc_box_uv.py"]
+    ANIM["Universal Animation Framework - animation/"]
+    CAM["Cinematic Camera System - camera_system/"]
+    RENDER["Blender 5.3.1 EEVEE Renderer - engine/ and render_strip.py"]
+    EVAL["Visual Evaluation and Diff Heatmaps - intelligence/evaluation/"]
+    PERF["Performance Monitor - psutil and nvidia-smi"]
+    DIAG["Defects, Diagnostics and Experiments - intelligence/"]
+    MEM["SQLite Memory and Append-Only Events - intelligence.db"]
+    DASH["Offline HTML Dashboard and Reports - intelligence/dashboard/"]
+    PLAN["Planned: In-Game Validation PENDING_PHASE2 and LPIPS"]
 
     REF --> RIGS
     WORLD --> RENDER
@@ -106,9 +106,6 @@ flowchart TD
     DIAG --> MEM
     MEM --> DASH
     EVAL -.-> PLAN
-
-    classDef planned stroke-dasharray: 5 5,stroke:#e11d48,fill:#1b1216,color:#fda4af;
-    class PLAN planned;
 ```
 
 ---
