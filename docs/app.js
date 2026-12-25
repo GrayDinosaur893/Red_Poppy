@@ -125,11 +125,94 @@ async function initWorld() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.06;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdca76f);
-  scene.fog = new THREE.FogExp2(0xd5a16a, 0.019);
+  scene.background = new THREE.Color(0xc98b55);
+  scene.fog = new THREE.FogExp2(0xd29760, 0.017);
+
+  // === GLSL GOLDEN-HOUR SKY DOME WITH SUN DISC & ATMOSPHERIC SCATTERING ===
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: {
+      uSunDir: { value: new THREE.Vector3(0.55, 0.30, -0.78).normalize() },
+      uTopColor: { value: new THREE.Color(0x2a3b63) },
+      uMidColor: { value: new THREE.Color(0xb86e56) },
+      uHorizonColor: { value: new THREE.Color(0xf6c27a) },
+      uSunColor: { value: new THREE.Color(0xfff1c4) },
+    },
+    vertexShader: `
+      varying vec3 vWorldDir;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldDir = normalize(position);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uSunDir, uTopColor, uMidColor, uHorizonColor, uSunColor;
+      varying vec3 vWorldDir;
+      void main() {
+        vec3 d = normalize(vWorldDir);
+        float h = clamp(d.y, 0.0, 1.0);
+        vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.32, h));
+        col = mix(col, uTopColor, smoothstep(0.28, 0.92, h));
+        float sunAmt = max(dot(d, normalize(uSunDir)), 0.0);
+        col += uSunColor * pow(sunAmt, 14.0) * 0.42;
+        col += uSunColor * smoothstep(0.9965, 0.9992, sunAmt) * 1.45;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(120, 24, 16), skyMat));
+
+  // === VOLUMETRIC GOD RAYS / SUNLIGHT SHAFTS (Additive GLSL Shaders) ===
+  const shaftMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(0xffd792) },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        float beam = sin(vUv.x * 3.14159);
+        float falloff = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
+        float shimmer = 0.78 + 0.22 * sin(uTime * 0.7 + vUv.x * 4.0);
+        float alpha = beam * beam * falloff * 0.11 * shimmer;
+        gl_FragColor = vec4(uColor, alpha);
+      }
+    `,
+  });
+  const shafts = [];
+  [
+    { x: -3.5, y: 7.5, z: -8.0, w: 6.0, h: 19.0, rz: -0.46 },
+    { x:  2.2, y: 8.5, z: -12.0, w: 8.0, h: 22.0, rz: -0.44 },
+    { x:  7.8, y: 7.0, z: -9.5, w: 5.5, h: 18.0, rz: -0.48 },
+    { x: -9.0, y: 8.0, z: -14.0, w: 7.0, h: 20.0, rz: -0.42 },
+  ].forEach((s) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(s.w, s.h), shaftMat);
+    m.position.set(s.x, s.y, s.z);
+    m.rotation.z = s.rz;
+    m.rotation.y = 0.28;
+    scene.add(m);
+    shafts.push(m);
+  });
 
   // Lower first-person Baby Villager POV matching cover_the_little_red_poppy.png!
   const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 180);
@@ -160,29 +243,51 @@ async function initWorld() {
   const ironVineTex = makePixelTex(THREE, ["#cfc6b9", "#d9d0c3", "#c4bbb0", "#e0d8cc"], 809, { ironBands: true, vines: true });
   const faceTex  = makeGolemFaceTex(THREE);
 
-  // Golden-hour sunset lighting + poppy accent light
-  scene.add(new THREE.HemisphereLight(0xffe1b5, 0x3b4d2b, 0.96));
-  const sun = new THREE.DirectionalLight(0xffcb88, 1.9);
-  sun.position.set(16, 18, -14);
+  // Golden-hour sunset lighting with soft PCF shadows + poppy glow
+  scene.add(new THREE.HemisphereLight(0xffe1b5, 0x3b4d2b, 0.88));
+  const sun = new THREE.DirectionalLight(0xffcb88, 2.15);
+  sun.position.set(16, 13, -18);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 65;
+  sun.shadow.camera.left = -22;
+  sun.shadow.camera.right = 22;
+  sun.shadow.camera.top = 22;
+  sun.shadow.camera.bottom = -16;
+  sun.shadow.bias = -0.0008;
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xfda4af, 0.45);
+  const rim = new THREE.DirectionalLight(0xfda4af, 0.55);
   rim.position.set(-10, 6, 12);
   scene.add(rim);
-  const poppyLight = new THREE.PointLight(0xff2955, 2.2, 10);
+  const poppyLight = new THREE.PointLight(0xff2955, 2.6, 11);
   poppyLight.position.set(0.85, 2.55, 2.9);
   scene.add(poppyLight);
 
-  // Ground valley & dirt crossroads
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(96, 1, 96), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 }));
+  // Subtle warm village window glow spill
+  const winGlow = new THREE.PointLight(0xffb85c, 1.4, 14);
+  winGlow.position.set(-6.5, 2.2, -7.2);
+  scene.add(winGlow);
+
+  // Ground valley & dirt crossroads (with pixel bumpMap + shadows!)
+  const ground = new THREE.Mesh(
+    new THREE.BoxGeometry(96, 1, 96),
+    new THREE.MeshStandardMaterial({ map: grassTex, bumpMap: grassTex, bumpScale: 0.04, roughness: 0.94 })
+  );
   ground.position.set(0, -0.5, -18);
+  ground.receiveShadow = true;
   scene.add(ground);
-  const path = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 48), new THREE.MeshStandardMaterial({ map: pathTex, roughness: 0.96 }));
+  const path = new THREE.Mesh(
+    new THREE.BoxGeometry(3.2, 0.08, 48),
+    new THREE.MeshStandardMaterial({ map: pathTex, bumpMap: pathTex, bumpScale: 0.03, roughness: 0.96 })
+  );
   path.position.set(0, 0.02, -12);
+  path.receiveShadow = true;
   scene.add(path);
 
   // Terraced snowy mountain peaks (snow only on high summits!)
-  const rockMat = new THREE.MeshStandardMaterial({ map: cobbTex, roughness: 0.96 });
-  const snowMat = new THREE.MeshStandardMaterial({ map: snowTex, roughness: 0.85 });
+  const rockMat = new THREE.MeshStandardMaterial({ map: cobbTex, bumpMap: cobbTex, bumpScale: 0.08, roughness: 0.95 });
+  const snowMat = new THREE.MeshStandardMaterial({ map: snowTex, bumpMap: snowTex, bumpScale: 0.02, roughness: 0.85 });
   [
     [-19, -34, 16, 14, 18], [5, -38, 22, 18, 24], [24, -32, 15, 13, 17], [-34, -30, 14, 12, 16]
   ].forEach(([x, z, w, d, h]) => {
@@ -277,8 +382,8 @@ async function initWorld() {
   // === EXACT IRON GOLEM v1.1.0 (from validation/entity_specs/iron_golem.json, 1px = 0.0625 * S) ===
   const S = 1.9 / 16.0; // scaled cleanly for heroic Baby Villager POV
   const golem = new THREE.Group();
-  const ironMat = new THREE.MeshStandardMaterial({ map: ironTex, roughness: 0.86 });
-  const ironVineMat = new THREE.MeshStandardMaterial({ map: ironVineTex, roughness: 0.86 });
+  const ironMat = new THREE.MeshStandardMaterial({ map: ironTex, bumpMap: ironTex, bumpScale: 0.035, roughness: 0.84, metalness: 0.12 });
+  const ironVineMat = new THREE.MeshStandardMaterial({ map: ironVineTex, bumpMap: ironVineTex, bumpScale: 0.04, roughness: 0.84, metalness: 0.12 });
   const headMats = [ironMat, ironMat, ironMat, ironMat, new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.82 }), ironMat];
 
   // Legs: 6 x 16 x 5 at pivot [±4.5, 16, 0]
@@ -337,9 +442,39 @@ async function initWorld() {
   offerPivot.add(poppyGroup);
 
   golem.add(legR, legL, waist, chest, headPivot, armR, offerPivot);
+  golem.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   golem.position.set(-0.85, 0, 0.0);
   golem.rotation.y = 0.22;
   scene.add(golem);
+
+  // Soft additive glow sprite behind the red poppy flower (BSL bloom feel!)
+  const gCanvas = document.createElement("canvas");
+  gCanvas.width = 64; gCanvas.height = 64;
+  const gCtx = gCanvas.getContext("2d");
+  const grad = gCtx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  grad.addColorStop(0, "rgba(255,60,100,0.85)");
+  grad.addColorStop(0.45, "rgba(225,29,72,0.32)");
+  grad.addColorStop(1, "rgba(225,29,72,0)");
+  gCtx.fillStyle = grad; gCtx.fillRect(0, 0, 64, 64);
+  const glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: new THREE.CanvasTexture(gCanvas),
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    transparent: true,
+  }));
+  glowSprite.scale.set(1.35, 1.35, 1.0);
+  glowSprite.position.set(0, 7.6 * S, 0);
+  poppyGroup.add(glowSprite);
+
+  // Scattered ground red poppies across the green valley
+  const meadowPoppyGeo = new THREE.BoxGeometry(0.22, 0.34, 0.22);
+  const meadowPoppyMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45 });
+  const mpPos = [[-4.2, -3.1], [-2.8, 2.2], [3.4, -2.5], [4.9, 1.6], [-6.1, -4.4], [5.8, -5.2], [-3.2, -8.5], [2.8, -9.2]];
+  const mPop = new THREE.InstancedMesh(meadowPoppyGeo, meadowPoppyMat, mpPos.length);
+  mpPos.forEach(([px, pz], i) => {
+    dummy.position.set(px, 0.17, pz); dummy.updateMatrix(); mPop.setMatrixAt(i, dummy.matrix);
+  });
+  scene.add(mPop);
 
   function focusCam(key) {
     const p = camPresets[key] || camPresets.hero;
@@ -376,9 +511,11 @@ async function initWorld() {
   function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
+    shaftMat.uniforms.uTime.value = t;
     golem.position.y = Math.sin(t * 1.1) * 0.03;
     offerPivot.rotation.x = -1.256 + Math.sin(t * 1.2) * 0.035;
-    poppyLight.intensity = 1.9 + Math.sin(t * 2.2) * 0.25;
+    poppyLight.intensity = 2.2 + Math.sin(t * 2.2) * 0.35;
+    glowSprite.scale.setScalar(1.3 + Math.sin(t * 2.2) * 0.12);
     clouds.forEach((cl, i) => {
       cl.position.x += 0.008 + i * 0.001;
       if (cl.position.x > 34) cl.position.x = -34;
